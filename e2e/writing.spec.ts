@@ -15,6 +15,34 @@ async function snapshot(page: import('@playwright/test').Page, id: string): Prom
   return (await (await page.request.get('/api/lists/' + id)).json()).data;
 }
 const mod = process.platform === 'darwin' ? 'Meta' : 'Control';
+
+test('les champs de note affichent toute la hauteur du texte pendant la saisie rapide', async ({
+  page,
+}) => {
+  const { list } = await setup(page);
+  try {
+    const quick = page.getByRole('textbox', { name: 'Ajouter une tâche dans Réunion' });
+    const title = page.getByRole('textbox', { name: 'Titre de la tâche' });
+    const body = page.getByRole('textbox', { name: 'Texte de la note' });
+    const expectTextToFit = async (field: typeof quick) => {
+      await expect
+        .poll(() => field.evaluate((element) => element.scrollHeight - element.clientHeight))
+        .toBeLessThanOrEqual(1);
+    };
+
+    await quick.fill('Préparer la réunion');
+    await expectTextToFit(quick);
+    await expect(title).toBeFocused();
+    await expectTextToFit(title);
+
+    await title.press('Shift+Enter');
+    await body.fill('Préparer les échanges\nPartager les décisions\nDéfinir les prochaines étapes');
+    await expectTextToFit(body);
+  } finally {
+    await page.request.delete('/api/lists/' + list.id).catch(() => {});
+  }
+});
+
 test('réunion : enchaînement, édition automatique, notes multilignes, insertion et suppression annulée au clavier', async ({
   page,
 }) => {

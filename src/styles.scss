@@ -96,6 +96,10 @@ select {
   border-radius: 8px;
   padding: 10px 12px;
 }
+textarea.cdk-textarea-autosize {
+  // CDK sets the height of the text content, excluding padding and borders.
+  box-sizing: content-box;
+}
 input::placeholder,
 textarea::placeholder {
   color: var(--muted);
