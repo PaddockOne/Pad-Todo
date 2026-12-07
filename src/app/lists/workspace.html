@@ -11,9 +11,11 @@
     ></button>
   }
   <aside class="sidebar" aria-label="Navigation des projets" [cdkTrapFocus]="mobileNavOpen()">
-    <a class="brand" routerLink="/" aria-label="PadTodo, accueil"
-      ><span class="brand-mark"><app-icon name="check" /></span
-      ><span class="sidebar-label">padtodo<span class="brand-period">.</span></span></a
+    <a class="brand pad-brand" routerLink="/" aria-label="PadTodo, accueil"
+      ><img class="pad-brand-mark" src="/logo.svg" alt="" width="40" height="40" /><span
+        class="sidebar-label"
+        >pad<span class="pad-brand-label">todo</span></span
+      ></a
     >
     <div class="workspace-label sidebar-label">
       <span class="workspace-avatar">E</span>
@@ -21,7 +23,7 @@
       <span class="shared-dot"></span>
     </div>
     <div class="nav-heading">
-      <span class="sidebar-label">VOS PROJETS</span
+      <span class="sidebar-label">Vos projets</span
       ><button
         class="icon-button"
         aria-label="Créer une liste"
@@ -80,7 +82,7 @@
             mobileNavOpen() ? 'Fermer' : 'Projets'
           }}</span>
         </button>
-        <span class="sidebar-label">ESPACE PARTAGÉ</span
+        <span class="sidebar-label">Espace partagé</span
         ><button
           class="icon-button"
           (click)="prefs.toggleTheme()"
@@ -145,7 +147,7 @@
           <div class="project-progress" aria-label="Progression du projet">
             <div class="progress-value">
               <strong>{{ progress() }}<span>%</span></strong
-              ><span>TERMINÉ</span>
+              ><span>Terminé</span>
             </div>
             <div
               class="progress-track"
@@ -536,7 +538,7 @@
     <header>
       <div>
         <span class="eyebrow">{{
-          d.kind === 'confirm' ? 'ACTION DÉFINITIVE' : 'ESPACE PARTAGÉ'
+          d.kind === 'confirm' ? 'ACTION DÉFINITIVE' : 'Espace partagé'
         }}</span>
         <h2 id="dialog-title">{{ d.title }}</h2>
       </div>

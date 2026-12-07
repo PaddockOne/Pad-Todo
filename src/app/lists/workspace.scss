@@ -4,16 +4,10 @@
 }
 .app-shell {
   display: grid;
-  grid-template-columns: 238px minmax(0, 1fr);
+  grid-template-columns: var(--pad-sidebar-width) minmax(0, 1fr);
   min-height: 100vh;
 }
 .sidebar {
-  --text: #eff4e9;
-  --secondary: #c5cfbf;
-  --muted: #9faa95;
-  --line: #364132;
-  --surface: #283226;
-  --hover: #2c3629;
   position: sticky;
   top: 0;
   height: 100dvh;
@@ -23,44 +17,12 @@
   background: var(--sidebar);
   color: var(--text);
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 12px;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  width: max-content;
-}
-.brand-mark {
-  width: 32px;
-  height: 33px;
-  background: var(--brand);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  transform: rotate(-8deg);
-  box-shadow: 2px 3px 0 #080e0a;
-}
-.brand-mark app-icon {
-  width: 23px;
-  height: 23px;
-  transform: rotate(8deg);
-}
-.brand-period {
-  color: var(--brand);
-}
 .workspace-label {
   display: flex;
   gap: 10px;
   align-items: center;
-  margin: 34px 5px 30px;
-  padding: 12px 8px;
   border: 1px solid var(--line);
   border-radius: 9px;
-  font-size: 12px;
   font-weight: 600;
 }
 .workspace-avatar {
@@ -70,13 +32,10 @@
   place-items: center;
   flex: none;
   border-radius: 6px;
-  background: #35412d;
-  color: var(--brand);
   font-size: 13px;
 }
 .workspace-label small {
   display: block;
-  font-size: 10px;
   color: var(--muted);
   font-weight: 400;
   margin-top: 5px;
@@ -94,9 +53,7 @@
   justify-content: space-between;
   padding-left: 12px;
   color: var(--muted);
-  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 1.4px;
   margin-bottom: 10px;
 }
 .nav-heading .icon-button {
@@ -111,10 +68,8 @@
 .nav-item {
   display: flex;
   align-items: center;
-  border-radius: 7px;
   margin-bottom: 6px;
   position: relative;
-  min-height: 42px;
   transition: background 160ms;
 }
 .nav-item a {
@@ -123,8 +78,6 @@
   gap: 11px;
   padding: 12px;
   width: 100%;
-  font-size: 13px;
-  color: var(--secondary);
 }
 .nav-name {
   overflow: hidden;
@@ -132,40 +85,26 @@
   text-overflow: ellipsis;
   flex: 1;
 }
-.nav-item:hover {
-  background: var(--hover);
-}
-.nav-item.active {
-  background: var(--brand);
-  box-shadow: 0 2px 0 #0c120d;
-}
 .nav-item.active a {
-  color: var(--ink);
   font-weight: 700;
 }
 .nav-item.active .project-dot {
-  box-shadow: 0 0 0 3px #19211c12;
+  box-shadow: 0 0 0 3px var(--pad-tint);
 }
 .count {
-  font:
-    11px ui-monospace,
-    SFMono-Regular,
-    monospace;
+  font: 11px var(--pad-font);
   min-width: 22px;
   text-align: center;
-  background: #ffffff0d;
   border-radius: 4px;
   padding: 3px;
 }
 .nav-item.active .count {
-  background: #19211c12;
+  background: var(--pad-tint);
 }
 .nav-drag {
   display: none;
   position: absolute;
   right: 4px;
-  background: var(--brand);
-  color: var(--ink);
 }
 .nav-item:hover .nav-drag,
 .nav-item:focus-within .nav-drag {
@@ -225,7 +164,6 @@
   align-items: center;
   gap: 10px;
   color: var(--muted);
-  font-size: 12px;
   min-width: 0;
 }
 .breadcrumb app-icon {
@@ -266,8 +204,7 @@
   box-shadow: none;
 }
 main {
-  animation: reveal 220ms ease-out;
-  max-width: 1280px;
+  max-width: var(--pad-content-width);
   padding: 34px 46px 24px;
   margin: auto;
 }
@@ -289,10 +226,6 @@ main {
   gap: 15px;
 }
 h1 {
-  font-size: 36px;
-  line-height: 1.15;
-  font-weight: 750;
-  letter-spacing: -1.5px;
   overflow-wrap: anywhere;
 }
 .settings-button {
@@ -300,9 +233,7 @@ h1 {
 }
 .project-description {
   color: var(--secondary);
-  font-size: 13px;
   line-height: 1.7;
-  max-width: 700px;
   white-space: pre-wrap;
 }
 .project-progress {
@@ -317,8 +248,6 @@ h1 {
 }
 .progress-value strong {
   font-size: 38px;
-  font-weight: 750;
-  letter-spacing: -2px;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -336,9 +265,7 @@ h1 {
   color: var(--secondary);
 }
 .progress-track {
-  height: 9px;
   background: var(--line);
-  border-radius: 2px;
   overflow: hidden;
   position: relative;
 }
@@ -346,12 +273,9 @@ h1 {
   height: 100%;
   display: block;
   background: var(--brand);
-  border: 1px solid #98ad51;
-  border-radius: 2px;
   transition: width 300ms ease-out;
 }
 .progress-track:after {
-  content: '';
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(
@@ -385,7 +309,6 @@ h1 {
   padding: 0 0 14px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--text);
 }
 .active-view:after {
   content: '';
@@ -424,9 +347,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
   padding: 0 12px;
   max-width: 420px;
   flex: 1;
@@ -590,7 +511,7 @@ h1 {
   gap: 8px;
   color: var(--secondary);
   font-size: 12px;
-  border: 1px dashed #a8b59b;
+  border: 1px dashed var(--pad-control-line);
   border-radius: 8px;
   background: none;
   padding: 13px 18px;
@@ -611,7 +532,6 @@ h1 {
 
 .filters-panel {
   border: 1px solid var(--line);
-  border-radius: 10px;
   margin-top: 15px;
   padding: 18px 20px;
   background: var(--surface);
@@ -689,7 +609,6 @@ input[type='checkbox'] {
   min-width: 185px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
   box-shadow: var(--shadow);
   z-index: 10;
   padding: 5px;
@@ -731,27 +650,17 @@ input[type='checkbox'] {
 .empty-illustration {
   width: 88px;
   height: 88px;
-  border: 1px solid #9ab845;
-  border-radius: 22px;
-  background: var(--brand);
+  border: 1px solid var(--line);
   display: grid;
   place-items: center;
-  box-shadow: 4px 5px 0 var(--ink);
   margin-bottom: 15px;
-  transform: rotate(-8deg);
-  color: var(--ink);
 }
 .empty-illustration app-icon {
   width: 40px;
   height: 40px;
-  transform: rotate(8deg);
 }
 .welcome {
   padding-top: 75px;
-}
-.welcome h1 {
-  font-size: 44px;
-  line-height: 1.15;
 }
 .welcome-note {
   font-size: 12px;
@@ -823,7 +732,7 @@ input[type='checkbox'] {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: #13201566;
+  background: #102f3b66;
   backdrop-filter: blur(4px);
 }
 .modal {
@@ -837,7 +746,6 @@ input[type='checkbox'] {
   width: min(460px, calc(100vw - 32px));
   max-height: calc(100dvh - 40px);
   overflow-y: auto;
-  border-radius: 14px;
   box-shadow: var(--shadow);
   padding: 28px;
 }
@@ -908,9 +816,7 @@ input[type='checkbox'] {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--ink);
-  color: #f2f7e9;
-  border: 1px solid #47533c;
+  border: 1px solid var(--line);
   border-radius: 9px;
   padding: 10px 12px 10px 16px;
   box-shadow: var(--shadow);
@@ -985,17 +891,10 @@ input[type='checkbox'] {
     margin-left: 0;
     margin-right: 0;
     gap: 7px;
-    padding: 10px 6px;
-  }
-  .workspace-label small {
-    font-size: 9px;
   }
   .project-heading {
     gap: 20px;
     grid-template-columns: minmax(0, 1fr) 160px;
-  }
-  h1 {
-    font-size: 31px;
   }
   .project-progress {
     padding-left: 20px;
@@ -1053,7 +952,6 @@ input[type='checkbox'] {
   }
   .progress-value strong {
     font-size: 23px;
-    letter-spacing: -1px;
   }
   .progress-value strong span {
     font-size: 13px;
@@ -1063,7 +961,6 @@ input[type='checkbox'] {
   }
   .progress-track {
     width: 100px;
-    height: 7px;
   }
   .progress-caption {
     margin: 0;
@@ -1089,9 +986,6 @@ input[type='checkbox'] {
   .breadcrumb app-icon {
     display: none;
   }
-  .breadcrumb {
-    font-size: 11px;
-  }
   .sync-indicator {
     font-size: 10px;
     padding: 5px 7px;
@@ -1103,13 +997,6 @@ input[type='checkbox'] {
   .title-row {
     gap: 4px;
     margin-top: 10px;
-  }
-  h1 {
-    font-size: 28px;
-    letter-spacing: -1px;
-  }
-  .project-description {
-    font-size: 12px;
   }
   .project-progress {
     gap: 9px;
@@ -1192,9 +1079,6 @@ input[type='checkbox'] {
 
   .welcome {
     padding: 50px 0;
-  }
-  .welcome h1 {
-    font-size: 29px;
   }
   .empty-state {
     padding: 40px 0;
@@ -1337,8 +1221,8 @@ input[type='checkbox'] {
   gap: 12px;
   padding: 10px 12px 10px 16px;
   background: var(--ink);
-  color: #f2f7e9;
-  border: 1px solid #47533c;
+  color: var(--text);
+  border: 1px solid var(--line);
   border-radius: 9px;
   box-shadow: var(--shadow);
   font-size: 12px;
@@ -1366,7 +1250,7 @@ input[type='checkbox'] {
   margin-left: 6px;
 }
 .undo-bar .icon-button {
-  color: #f2f7e9;
+  color: var(--text);
 }
 @media (max-width: 600px) {
   .undo-bar {
@@ -1400,5 +1284,138 @@ input[type='checkbox'] {
 @media (max-width: 600px) {
   .section-children .section-number {
     display: none;
+  }
+}
+
+/* PAD interface — aligned with the classic pad-stockage workspace. */
+
+.sidebar {
+  padding-top: 27px;
+  border-right: 1px solid var(--line);
+}
+.sidebar .pad-brand {
+  margin-left: 5px;
+}
+.workspace-label {
+  margin: 32px 0 26px;
+  padding: 13px 11px;
+  background: var(--surface);
+  font-size: 14px;
+}
+.workspace-label small {
+  font-size: 12px;
+}
+.workspace-avatar {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.nav-heading {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.nav-item {
+  min-height: 46px;
+  border: 1px solid transparent;
+  border-radius: var(--pad-radius-sm);
+}
+.nav-item a {
+  color: var(--muted);
+  font-size: 14px;
+}
+.nav-item:hover {
+  background: var(--surface);
+}
+.nav-item.active {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.nav-item.active a {
+  color: var(--accent);
+}
+.nav-drag {
+  background: var(--surface);
+  color: var(--accent);
+}
+.count {
+  background: var(--hover);
+}
+.topbar {
+  min-height: 72px;
+}
+.breadcrumb {
+  font-size: 13px;
+}
+h1,
+.welcome h1 {
+  font-family: var(--pad-display);
+  font-size: clamp(2.8rem, 3.9vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.eyebrow {
+  display: none;
+}
+.project-description {
+  font-size: 15px;
+  max-width: 76ch;
+}
+.progress-value strong {
+  font-family: var(--pad-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.progress-track {
+  height: 6px;
+  border-radius: 3px;
+}
+.progress-track > span {
+  border: 0;
+  border-radius: 3px;
+}
+.progress-track:after {
+  content: none;
+}
+.active-view {
+  color: var(--accent);
+}
+.search {
+  background: var(--pad-control);
+  border-color: var(--pad-control-line);
+  border-radius: var(--pad-radius-sm);
+}
+.search input {
+  min-height: var(--pad-control-height);
+}
+.task-section,
+.filters-panel,
+.menu-content {
+  border-radius: var(--pad-radius);
+}
+.empty-illustration {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--line);
+  box-shadow: none;
+  transform: none;
+  border-radius: var(--pad-radius-lg);
+}
+.empty-illustration app-icon {
+  transform: none;
+}
+.modal {
+  border-radius: var(--pad-radius-lg);
+}
+.toast {
+  background: var(--surface);
+  color: var(--text);
+}
+@media (max-width: 600px) {
+  .topbar {
+    min-height: 64px;
+  }
+  .workspace-label {
+    font-size: 13px;
   }
 }

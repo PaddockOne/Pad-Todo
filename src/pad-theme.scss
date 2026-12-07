@@ -1,0 +1,109 @@
+/* Shared PAD identity, from pad-stockage/src/admin/plein-quai.css.
+   Keep this file identical across Pad-Drive, Pad-Ticket and PadTodo. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --pad-paper: #f4f6f7;
+  --pad-surface: #fff;
+  --pad-ink: #18343b;
+  --pad-accent: #08787d;
+  --pad-accent-hover: #066369;
+  --pad-muted: #586c73;
+  --pad-control-line: #82949a;
+  --pad-line: #d8e1e4;
+  --pad-control: #fafcfc;
+  --pad-raised: #edf2f3;
+  --pad-tint: #e5f3f2;
+  --pad-on-accent: #fff;
+  --pad-danger: #ac343c;
+  --pad-danger-tint: #fff0ef;
+  --pad-warning: #805a16;
+  --pad-warning-tint: #fff5dd;
+  --pad-success: #246a49;
+  --pad-success-tint: #eaf5ee;
+  --pad-focus: #08787d;
+  --pad-sidebar: #edf2f3;
+  --pad-shadow: 0 16px 70px #102f3b26;
+  --pad-radius-sm: 5px;
+  --pad-radius: 9px;
+  --pad-radius-lg: 16px;
+  --pad-sidebar-width: 236px;
+  --pad-content-width: 1480px;
+  --pad-control-height: 44px;
+  --pad-font: "DM Sans", system-ui, sans-serif;
+  --pad-display: "Barlow Condensed", "DM Sans", sans-serif;
+}
+:root.dark, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --pad-paper: #13272e;
+  --pad-surface: #19333b;
+  --pad-ink: #e5eff0;
+  --pad-accent: #80d5cd;
+  --pad-accent-hover: #a7e8e1;
+  --pad-muted: #acbfc3;
+  --pad-control-line: #708b94;
+  --pad-line: #345059;
+  --pad-control: #152c33;
+  --pad-raised: #203d45;
+  --pad-tint: #244c50;
+  --pad-on-accent: #102e33;
+  --pad-danger: #ffafb2;
+  --pad-danger-tint: #4b3039;
+  --pad-warning: #efca7f;
+  --pad-warning-tint: #443c29;
+  --pad-success: #9cddba;
+  --pad-success-tint: #26483d;
+  --pad-focus: #8fe2d9;
+  --pad-sidebar: #10232a;
+  --pad-shadow: 0 16px 70px #0006;
+}
+.brand.pad-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  padding: 0;
+  color: var(--pad-ink);
+  font-family: var(--pad-font);
+  font-size: 2rem;
+  font-weight: 850;
+  line-height: .85;
+  letter-spacing: -.075em;
+  text-decoration: none;
+}
+.pad-brand .pad-brand-label {
+  display: block;
+  margin-top: .4rem;
+  color: var(--pad-ink);
+  font-size: .7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .03em;
+}
+.pad-brand .pad-brand-mark {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+:focus-visible { outline: 3px solid var(--pad-focus); outline-offset: 3px; }
+::selection { background: var(--pad-tint); color: var(--pad-ink); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

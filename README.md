@@ -1,5 +1,7 @@
 # PadTodo
 
+[Déployer l’application : guide rapide](DEPLOYMENT.md)
+
 Gestion de tâches collaborative pour une équipe sur son réseau local. Un espace commun, plusieurs projets, des sections et des tâches. Aucune inscription, aucun compte, aucun Docker et aucun service cloud.
 
 ## Prérequis
@@ -228,3 +230,11 @@ Les titres se modifient sur place au clic, avec sauvegarde automatique et change
 ## Sections imbriquées
 
 La hiérarchie est déduite des niveaux et de l’ordre partagés des titres, sans migration supplémentaire. Les sous-sections se replient avec leur parent ; les déplacements de sections déplacent leur branche. Les filtres conservent les parents des résultats, et les changements de niveau gardent le curseur pendant l’édition. Vérification : **17 parcours E2E réussis**, build et formatage validés, contrôle visuel sur mobile jusqu’à six niveaux.
+
+## Identité visuelle PAD
+
+L’interface reprend le design classique de **pad-stockage** (`src/admin/plein-quai.css`) : palette bleu-vert, navigation latérale, DM Sans et titres Barlow Condensed, en clair et en sombre.
+
+Les valeurs communes sont dans [`src/pad-theme.scss`](src/pad-theme.scss). Garder cette base identique dans Pad-Drive, Pad-Ticket et PadTodo ; les styles propres à chaque outil restent dans sa feuille principale. Les polices et leurs licences sont embarquées dans [`public/fonts/`](public/fonts/), sans requête vers un service de polices externe.
+
+Le logo de **PadTodo** représente une checklist avec deux tâches cochées. Sa source est [`public/logo.svg`](public/logo.svg) ; le favicon [`public/favicon.svg`](public/favicon.svg) reprend exactement le même dessin. Le symbole doit rester distinct de ceux des autres applications, y compris en monochrome et en navigation compacte.
