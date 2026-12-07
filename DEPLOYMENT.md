@@ -56,12 +56,12 @@ Depuis un poste de l’équipe, ouvrir `http://ADRESSE_DU_SERVEUR:4000` ou l’U
 Sauvegarder PostgreSQL et `.env`, conserver la version précédente, puis arrêter le service et installer la version souhaitée dans le même dossier :
 
 ```sh
-pm2 stop pad-todo
+pm2 stop todo
 # Installer ici la nouvelle version du code, en conservant .env.
 npm ci --include=dev
 npm run db:migrate
 npm run build
-pm2 restart pad-todo --update-env
+pm2 restart todo --update-env
 pm2 save
 ```
 
