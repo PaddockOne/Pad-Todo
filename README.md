@@ -237,13 +237,13 @@ L’interface reprend le design classique de **pad-stockage** (`src/admin/plein-
 
 Les valeurs communes sont dans [`src/pad-theme.scss`](src/pad-theme.scss). Garder cette base identique dans Pad-Drive, Pad-Ticket et PadTodo ; les styles propres à chaque outil restent dans sa feuille principale. Les polices et leurs licences sont embarquées dans [`public/fonts/`](public/fonts/), sans requête vers un service de polices externe.
 
-Le logo de **PadTodo** représente une checklist avec deux tâches cochées. Sa source est [`public/logo.svg`](public/logo.svg) ; le favicon [`public/favicon.svg`](public/favicon.svg) reprend exactement le même dessin. Le symbole doit rester distinct de ceux des autres applications, y compris en monochrome et en navigation compacte.
+Le logo de **PadTodo** montre Bernard coiffé d’une casquette à coche. Le même dessin sert pour [l’en-tête](public/logo.svg), le [favicon](public/favicon.svg) et le [sélecteur d’applications](public/suite-logos/pad-todo.svg).
 
 ## Navigation Pad Suite
 
-Le menu « Applications » donne accès à PadHub, PadTodo, PadDrive et PadTicket avec leurs logos locaux. Les jeux gardent leur navigation propre. Le fil d’Ariane commence par l’application, permet de revenir aux parents et marque la page courante. Sur mobile, la navigation s’ouvre en panneau.
+Le menu « Applications » donne accès à PadHub, PadTodo, PadDrive, PadTicket et PadBernard, l’atelier de création de Bernavatars. Chaque application y affiche sa variante de Bernard. Le fil d’Ariane commence par l’application, permet de revenir aux parents et marque la page courante. Sur mobile, la navigation s’ouvre en panneau.
 
-Les fichiers `pad-navigation.js`, `pad-navigation.css`, `pad-switcher.css`, `pad-suite-links.json` et `suite-logos/` sont embarqués dans chaque application, sans appel au serveur PadHub. Leur référence est `Pad-Suite/assets/navigation/`. Modifier les adresses publiques et `localUrl` dans `public/pad-suite-links.json`, puis recompiler si nécessaire ; ne pas modifier seulement les fichiers générés. Les valeurs livrées ciblent `*.team-dev.local` et les ports locaux 4100, 4000, 8080 et 2001.
+Les fichiers `pad-navigation.js`, `pad-navigation.css`, `pad-switcher.css`, `pad-suite-links.json` et `suite-logos/` sont embarqués dans chaque application. Les références se trouvent dans `Pad-Suite/assets/navigation/` pour la navigation et `Pad-Suite/assets/logos/` pour les SVG. Pour adapter les adresses publiques et locales, modifier [`public/pad-suite-links.json`](public/pad-suite-links.json), puis recompiler. PadBernard est accessible sur [bernard.team-dev.local](https://bernard.team-dev.local), ou sur le port 8096 en local.
 
 ## Connexion GitHub et traçabilité
 
@@ -271,7 +271,7 @@ Fournir aussi `DATABASE_URL` de la base de test. Le module `tests/github-fixture
 ### Navigation commune et touches de Noël
 
 Le menu latéral reprend les dimensions, le bloc Paddock-One, les états actifs et
-le pied de navigation communs à PadHub, PadTodo, PadDrive et PadTicket. Le sélecteur
+le pied de navigation communs aux outils de la Pad Suite. Le sélecteur
 ouvre PadDrive sur `https://file-viewer.team-dev.local` (port 8080 en développement
 local). Les fichiers `pad-navigation.*`, `pad-switcher.css`, `pad-suite-links.json`
 et les logos sont embarqués dans cette application, sans dépendance au serveur du hub.

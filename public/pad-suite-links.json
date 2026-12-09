@@ -22,5 +22,11 @@
     "name": "PadTicket",
     "url": "https://ticket.team-dev.local",
     "localUrl": "http://localhost:2001"
+  },
+  {
+    "id": "bernard",
+    "name": "PadBernard",
+    "url": "https://bernard.team-dev.local",
+    "localUrl": "http://localhost:8096"
   }
 ]
