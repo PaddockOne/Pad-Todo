@@ -1,5 +1,7 @@
+import { AuditInfo } from '../shared/audit';
 import {
   Component,
+  CUSTOM_ELEMENTS_SCHEMA,
   inject,
   signal,
   computed,
@@ -29,6 +31,7 @@ import {
 } from '@angular/cdk/drag-drop';
 import { CategoryManager } from '../categories/category-manager';
 import { reordered } from '../sections/order';
+import { Auth } from '../core/auth';
 import { Api } from '../core/api';
 import { Preferences } from '../core/preferences';
 import { Realtime } from '../core/realtime';
@@ -65,7 +68,9 @@ type Dialog = {
 };
 @Component({
   selector: 'app-workspace',
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [
+    AuditInfo,
     NgTemplateOutlet,
     FormsModule,
     ReactiveFormsModule,
@@ -95,6 +100,7 @@ export class Workspace implements OnInit {
   @ViewChildren(TaskRow) rows!: QueryList<TaskRow>;
   @ViewChildren(NoteComposer) composers!: QueryList<NoteComposer>;
   @ViewChildren(SectionHeading) headings!: QueryList<SectionHeading>;
+  auth = inject(Auth);
   prefs = inject(Preferences);
   realtime = inject(Realtime);
   lists = signal<TaskList[]>([]);
@@ -577,6 +583,12 @@ export class Workspace implements OnInit {
     this.undoShortcut = false;
   }
   editorKey(event: KeyboardEvent) {
+    if (event.key === 'Escape' && this.mobileNavOpen()) {
+      this.mobileNavOpen.set(false);
+      event.preventDefault();
+      return;
+    }
+
     if (event.isComposing || this.dialog() || this.selected()) return;
     if (
       (event.metaKey || event.ctrlKey) &&

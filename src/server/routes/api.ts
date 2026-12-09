@@ -5,6 +5,7 @@ import { workspace as w } from '../services/workspace';
 import * as v from '../validation';
 import { param, read, write, remove } from '../controllers/workspace';
 import { ApiError, errorHandler } from '../errors';
+import { auth, requireActor } from '../auth';
 export const api = Router();
 api.use((req, res, next) => {
   res.set('X-Content-Type-Options', 'nosniff');
@@ -13,7 +14,8 @@ api.use((req, res, next) => {
     const origin = req.get('origin');
     // Reject cross-origin writes without depending on a configured LAN hostname.
     if (
-      (origin && new URL(origin).host !== req.get('host')) ||
+      !origin ||
+      origin !== (process.env['APP_URL'] || 'http://localhost:4000') ||
       req.get('sec-fetch-site') === 'cross-site'
     ) {
       next(new ApiError(403, 'Origine non autorisée.'));
@@ -31,6 +33,9 @@ api.get('/health', async (_req, res) => {
     res.status(503).json({ error: { message: 'PostgreSQL indisponible.' } });
   }
 });
+api.use('/auth', auth);
+api.use(requireActor);
+api.get('/auth/me', (_req, res) => res.json({ data: res.locals['actor'] }));
 api.get('/events', events.connect);
 api.get(
   '/lists',

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "hub",
+    "name": "PadHub",
+    "url": "https://team-dev.local",
+    "localUrl": "http://localhost:4100"
+  },
+  {
+    "id": "todo",
+    "name": "PadTodo",
+    "url": "https://todo.team-dev.local",
+    "localUrl": "http://localhost:4000"
+  },
+  {
+    "id": "drive",
+    "name": "PadDrive",
+    "url": "https://file-viewer.team-dev.local",
+    "localUrl": "http://localhost:8080"
+  },
+  {
+    "id": "ticket",
+    "name": "PadTicket",
+    "url": "https://ticket.team-dev.local",
+    "localUrl": "http://localhost:2001"
+  }
+]

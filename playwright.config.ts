@@ -6,6 +6,7 @@ export default defineConfig({
   workers: 1,
   use: {
     baseURL: process.env['E2E_BASE_URL'] || 'http://localhost:4000',
+    extraHTTPHeaders: { Origin: process.env['E2E_BASE_URL'] || 'http://localhost:4000' },
     channel: 'chrome',
     headless: true,
     trace: 'retain-on-failure',

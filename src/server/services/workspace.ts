@@ -2,10 +2,9 @@ import { randomUUID } from 'node:crypto';
 import { db } from '../data/database';
 import { ApiError } from '../errors';
 import { events, type Change } from '../events';
-import type { Prisma } from '../../generated/prisma/client';
 import * as v from '../validation';
 import type { z } from 'zod';
-type Tx = Prisma.TransactionClient;
+type Tx = Parameters<Parameters<typeof db.$transaction>[0]>[0];
 type TaskRecord = Awaited<ReturnType<typeof db.task.findUniqueOrThrow>>;
 const undoTasks = new Map<string, { task: TaskRecord; expiresAt: number }>();
 function pruneUndo() {
@@ -439,6 +438,7 @@ export const workspace = {
     }),
   deleteCategory: (id: string) =>
     mutate(async (tx) => {
+      await tx.task.updateMany({ where: { categoryId: id }, data: { categoryId: null } });
       const data = await tx.category.delete({ where: { id } });
       return {
         data: null,

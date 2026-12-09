@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, authenticate } from './fixtures';
 import type { ListDetail } from '../src/app/shared/models';
 async function create(page: import('@playwright/test').Page, path: string, data: unknown) {
   const response = await page.request.post('/api' + path, { data });
@@ -71,7 +71,9 @@ test('écrire #, ## ou ###### crée des titres et poursuit la rédaction dans la
     const block = page
       .locator('.task-section')
       .filter({ has: page.getByRole('heading', { name: 'Décisions', level: 1, exact: true }) });
-    await block.locator(':scope > .section-heading summary').click();
+    await block
+      .locator(':scope > .section-heading summary[aria-label="Actions de la section"]')
+      .click();
     await block
       .locator(':scope > .section-heading')
       .getByRole('button', { name: 'Renommer', exact: true })
@@ -128,6 +130,7 @@ test('modifier un titre d’un clic, sauvegarder à la volée, changer de niveau
     level: 1,
   });
   const second = await browser.newContext();
+  await authenticate(second, process.env['E2E_BASE_URL'] || 'http://localhost:4000', 'bob');
   try {
     await page.goto('/lists/' + list.id);
     const observer = await second.newPage();

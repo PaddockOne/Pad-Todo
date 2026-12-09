@@ -1,3 +1,4 @@
+import { AuditInfo } from '../shared/audit';
 import {
   Component,
   input,
@@ -17,7 +18,7 @@ import type { Section } from '../shared/models';
 import { headingSize, parseHeading } from '../tasks/note-text';
 @Component({
   selector: 'app-section-heading',
-  imports: [TextFieldModule],
+  imports: [AuditInfo, TextFieldModule],
   template: `
     @if (editing()) {
       <textarea
@@ -49,6 +50,9 @@ import { headingSize, parseHeading } from '../tasks/note-text';
           {{ base()?.title ?? section().title }}
         </button></span
       >
+    }
+    @if (!editing()) {
+      <app-audit [value]="section()" />
     }
     @if (editing() && saving()) {
       <small role="status">Enregistrement…</small>

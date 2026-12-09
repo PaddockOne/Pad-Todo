@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Pad-Drive</title>
+  <rect width="64" height="64" rx="14" fill="#e5f3f2"/>
+  <rect x="12" y="9" width="40" height="46" rx="6" fill="#08787d"/>
+  <circle cx="32" cy="26" r="11" fill="#e5f3f2"/>
+  <circle cx="32" cy="26" r="3" fill="#08787d"/>
+  <path d="m43 39-9-10" stroke="#e5f3f2" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="43" cy="39" r="3" fill="#e5f3f2"/>
+  <path d="M20 48h14" stroke="#e5f3f2" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="43" cy="48" r="2" fill="#e5f3f2"/>
+</svg>

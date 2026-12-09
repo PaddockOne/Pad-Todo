@@ -1,5 +1,5 @@
 <div
-  class="app-shell"
+  class="app-shell todo-shell"
   [class.sidebar-collapsed]="prefs.compact()"
   [class.mobile-navigation-open]="mobileNavOpen()"
 >
@@ -10,18 +10,28 @@
       (click)="mobileNavOpen.set(false)"
     ></button>
   }
-  <aside class="sidebar" aria-label="Navigation des projets" [cdkTrapFocus]="mobileNavOpen()">
+  <aside
+    id="todo-navigation"
+    class="sidebar pad-sidebar"
+    aria-label="Navigation des projets"
+    [cdkTrapFocus]="mobileNavOpen()"
+  >
+    <pad-season-garland></pad-season-garland>
+    <button
+      class="icon-button pad-mobile-menu nav-close"
+      aria-label="Fermer les projets"
+      (click)="mobileNavOpen.set(false)"
+    >
+      <app-icon name="close" />
+    </button>
     <a class="brand pad-brand" routerLink="/" aria-label="PadTodo, accueil"
       ><img class="pad-brand-mark" src="/logo.svg" alt="" width="40" height="40" /><span
         class="sidebar-label"
         >pad<span class="pad-brand-label">todo</span></span
       ></a
     >
-    <div class="workspace-label sidebar-label">
-      <span class="workspace-avatar">E</span>
-      <div>Espace de l’équipe<small>Connectée en temps réel</small></div>
-      <span class="shared-dot"></span>
-    </div>
+    <pad-app-switcher current="todo"></pad-app-switcher>
+    <div class="pad-workspace"><span class="pad-workspace-avatar" aria-hidden="true">P1</span><span><strong>Paddock-One</strong><small>Espace de l’équipe</small></span></div>
     <div class="nav-heading">
       <span class="sidebar-label">Vos projets</span
       ><button
@@ -35,6 +45,7 @@
       </button>
     </div>
     <nav
+      aria-label="Navigation principale"
       cdkDropList
       [cdkDropListData]="lists()"
       [cdkDropListDisabled]="busy()"
@@ -45,6 +56,7 @@
           <a
             [routerLink]="['/lists', item.id]"
             [title]="item.name"
+            [attr.aria-current]="list()?.id === item.id ? 'page' : null"
             (click)="mobileNavOpen.set(false)"
             ><span class="project-dot" [style.background]="item.color"></span
             ><span class="nav-name sidebar-label">{{ item.name }}</span
@@ -64,6 +76,15 @@
       <app-icon name="plus" /> Nouvelle liste
     </button>
     <div class="sidebar-bottom">
+      <button class="pad-theme-control" (click)="prefs.toggleTheme()"
+        [attr.aria-label]="prefs.dark() ? 'Activer le thème clair' : 'Activer le thème sombre'">
+        <span aria-hidden="true">◐</span><span class="sidebar-label">Apparence</span>
+      </button>
+      <div class="pad-account">
+        <span class="sidebar-label">{{ auth.user()?.login }}</span
+        ><button aria-label="Se déconnecter" (click)="auth.logout()">Déconnexion</button>
+      </div>
+      @if (auth.error()) {<p class="pad-audit" role="alert">{{auth.error()}}</p>}
       <div class="sidebar-controls">
         <button
           class="icon-button desktop-nav-toggle"
@@ -72,33 +93,31 @@
         >
           <app-icon name="panel" />
         </button>
-        <button
-          class="icon-button mobile-nav-toggle"
-          [attr.aria-expanded]="mobileNavOpen()"
-          [attr.aria-label]="mobileNavOpen() ? 'Fermer les projets' : 'Afficher les projets'"
-          (click)="mobileNavOpen.set(!mobileNavOpen())"
-        >
-          <app-icon [name]="mobileNavOpen() ? 'close' : 'panel'" /><span>{{
-            mobileNavOpen() ? 'Fermer' : 'Projets'
-          }}</span>
-        </button>
-        <span class="sidebar-label">Espace partagé</span
-        ><button
-          class="icon-button"
-          (click)="prefs.toggleTheme()"
-          [attr.aria-label]="prefs.dark() ? 'Activer le thème clair' : 'Activer le thème sombre'"
-        >
-          <app-icon [name]="prefs.dark() ? 'sun' : 'moon'" />
-        </button>
+        <span class="sidebar-label">Espace partagé</span>
       </div>
+      <p class="pad-suite-caption">Pad Suite · Paddock-One</p>
     </div>
   </aside>
   <div class="main-shell">
     <header class="topbar">
-      <div class="breadcrumb">
-        <app-icon name="layers" /><span>Espace partagé</span><span class="breadcrumb-slash">/</span
-        ><strong>{{ list()?.name ?? 'Vos projets' }}</strong>
-      </div>
+      <button
+        class="icon-button pad-mobile-menu"
+        [attr.aria-expanded]="mobileNavOpen()"
+        aria-controls="todo-navigation"
+        aria-label="Afficher les projets"
+        [style.visibility]="mobileNavOpen() ? 'hidden' : null"
+        (click)="mobileNavOpen.set(!mobileNavOpen())"
+      >
+        <app-icon name="panel" />
+      </button>
+      <nav class="pad-breadcrumb" aria-label="Fil d’Ariane">
+        <ol>
+          <li><a routerLink="/">PadTodo</a></li>
+          <li>
+            <span aria-current="page">{{ list()?.name ?? 'Vos projets' }}</span>
+          </li>
+        </ol>
+      </nav>
       <div class="sync-indicator" [class.offline]="realtime.state() !== 'online'">
         <span></span
         >{{
@@ -113,6 +132,7 @@
       </div>
     </header>
     <main>
+      <pad-season-banner></pad-season-banner>
       @if (error()) {
         <div class="network-error" role="alert">
           <app-icon name="info" />
@@ -143,7 +163,9 @@
             <p class="project-description">
               {{ current.description || 'Un espace pour avancer ensemble, une tâche à la fois.' }}
             </p>
+            <app-audit [value]="current" />
           </div>
+
           <div class="project-progress" aria-label="Progression du projet">
             <div class="progress-value">
               <strong>{{ progress() }}<span>%</span></strong

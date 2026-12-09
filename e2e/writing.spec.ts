@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 import type { Task, ListDetail } from '../src/app/shared/models';
 async function setup(page: import('@playwright/test').Page) {
   const create = async (path: string, data: unknown) => {

@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { authenticate } from './fixtures';
+import { test, expect } from './fixtures';
 test('parcours réel : création, statut, persistance, collaboration et reconnexion SSE', async ({
   browser,
   page,
@@ -23,6 +24,7 @@ test('parcours réel : création, statut, persistance, collaboration et reconnex
     page.getByRole('button', { name: 'Vérifier la persistance', exact: true }),
   ).toBeVisible();
   const secondContext = await browser.newContext();
+  await authenticate(secondContext, new URL(page.url()).origin, 'bob');
   const second = await secondContext.newPage();
   await second.goto(page.url());
   await expect(
@@ -186,7 +188,8 @@ test('SSR : HTML initial hydratable et aucun secret dans les scripts client', as
   const html = await response.text();
   expect(html).toContain('ngh=');
   expect(html).toContain('ng-state');
-  expect(html).toContain(lists[0].name);
+  expect(html).not.toContain(lists[0].name);
+  expect(html).toContain('Bienvenue sur PadTodo');
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.goto('/lists/' + lists[0].id);
   await expect(page.getByRole('heading', { name: lists[0].name, exact: true })).toBeVisible();

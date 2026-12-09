@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './fixtures';
 async function create(page: Page, path: string, data: object) {
   const response = await page.request.post('/api' + path, { data });
   expect(response.ok()).toBeTruthy();
@@ -35,7 +35,9 @@ test('les titres imbriquent leurs sections, le repli masque la branche et les dÃ
     await expect(page.getByRole('heading', { name: 'Suite', exact: true })).toBeVisible();
     await block('Projet').locator(':scope > .section-heading .section-toggle').click();
     await expect(page.getByRole('heading', { name: 'DÃ©tails', exact: true })).toBeVisible();
-    await block('Projet').locator(':scope > .section-heading summary').click();
+    await block('Projet')
+      .locator(':scope > .section-heading summary[aria-label="Actions de la section"]')
+      .click();
     await block('Projet')
       .locator(':scope > .section-heading')
       .getByRole('button', { name: 'Descendre', exact: true })

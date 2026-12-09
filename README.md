@@ -34,7 +34,7 @@ createdb -h localhost -U postgres --owner=padtodo padtodo
 HOST=0.0.0.0
 PORT=4000
 NODE_ENV=development
-DATABASE_URL=postgresql://padtodo:VOTRE_MOT_DE_PASSE@localhost:5432/padtodo?schema=public
+DATABASE_URL=postgresql://padtodo:mot-de-passe-a-remplacer@localhost:5432/padtodo?schema=public
 ALLOWED_HOSTS=
 ```
 
@@ -59,7 +59,7 @@ Définissez `NODE_ENV=production` dans `.env`. `npm start` exécute `dist/pad-to
 
 Avec `HOST=0.0.0.0`, les collègues ouvrent `http://ADRESSE_IP_DU_SERVEUR:4000`. Trouvez l’IP dans les paramètres réseau du serveur (`ipconfig getifaddr en0` sur macOS pour l’interface Wi-Fi habituelle, `ip addr` sur Linux, `ipconfig` sur Windows). Aucun numéro d’IP n’est codé en dur. Les adresses des interfaces réseau, `localhost` et le nom de la machine sont autorisés automatiquement pour le SSR. Redémarrez le processus après un changement d’IP. Pour un alias DNS supplémentaire, renseignez `ALLOWED_HOSTS=mon-serveur.lan,autre-nom.lan` sans protocole ni port.
 
-Autorisez le port HTTP choisi dans le pare-feu **uniquement pour les postes ou le sous-réseau LAN autorisés**. PostgreSQL reste sur le serveur, lié à la boucle locale : ne rendez pas son port accessible aux postes clients. Sans authentification, toute personne pouvant accéder au serveur HTTP peut lire, modifier et supprimer toutes les données. Cette application n’est pas destinée à une exposition Internet. Aucun script distant ni police distante n’est requis.
+Autorisez le port HTTP choisi dans le pare-feu **uniquement pour les postes ou le sous-réseau LAN autorisés**. PostgreSQL reste sur le serveur, lié à la boucle locale : ne rendez pas son port accessible aux postes clients. La connexion GitHub est obligatoire ; tous les collaborateurs ayant accès au dépôt privé peuvent lire, modifier et supprimer les données partagées. Cette application n’est pas destinée à une exposition Internet. Aucun script distant ni police distante n’est requis.
 
 Si un reverse proxy est ajouté, il doit préserver le `Host`, autoriser les connexions SSE longues et désactiver leur buffering. L’application ne fait pas confiance aux en-têtes proxy transmis par des clients arbitraires.
 
@@ -238,3 +238,48 @@ L’interface reprend le design classique de **pad-stockage** (`src/admin/plein-
 Les valeurs communes sont dans [`src/pad-theme.scss`](src/pad-theme.scss). Garder cette base identique dans Pad-Drive, Pad-Ticket et PadTodo ; les styles propres à chaque outil restent dans sa feuille principale. Les polices et leurs licences sont embarquées dans [`public/fonts/`](public/fonts/), sans requête vers un service de polices externe.
 
 Le logo de **PadTodo** représente une checklist avec deux tâches cochées. Sa source est [`public/logo.svg`](public/logo.svg) ; le favicon [`public/favicon.svg`](public/favicon.svg) reprend exactement le même dessin. Le symbole doit rester distinct de ceux des autres applications, y compris en monochrome et en navigation compacte.
+
+## Navigation Pad Suite
+
+Le menu « Applications » donne accès à PadHub, PadTodo, PadDrive et PadTicket avec leurs logos locaux. Les jeux gardent leur navigation propre. Le fil d’Ariane commence par l’application, permet de revenir aux parents et marque la page courante. Sur mobile, la navigation s’ouvre en panneau.
+
+Les fichiers `pad-navigation.js`, `pad-navigation.css`, `pad-switcher.css`, `pad-suite-links.json` et `suite-logos/` sont embarqués dans chaque application, sans appel au serveur PadHub. Leur référence est `Pad-Suite/assets/navigation/`. Modifier les adresses publiques et `localUrl` dans `public/pad-suite-links.json`, puis recompiler si nécessaire ; ne pas modifier seulement les fichiers générés. Les valeurs livrées ciblent `*.team-dev.local` et les ports locaux 4100, 4000, 8080 et 2001.
+
+## Connexion GitHub et traçabilité
+
+L’accès aux données exige une connexion via une **GitHub App**, comme PadTicket. La GitHub App doit être installée sur le dépôt privé **PaddockOne/Paddock-one**, avec la permission de lecture des métadonnées du dépôt. L’utilisateur doit lui-même avoir accès à ce dépôt. Aucun scope OAuth global `repo` n’est demandé. Les quatre applications restent autonomes : pas de cookie partagé, pas de serveur SSO imposé.
+
+Le serveur utilise le flux d’autorisation avec `state` à usage unique et PKCE S256. Les cookies propres à chaque application sont HttpOnly, SameSite=Lax, Secure en HTTPS. Les jetons GitHub et sessions restent uniquement en mémoire, huit heures au maximum (ou jusqu’à l’expiration du jeton). Un redémarrage déconnecte les utilisateurs ; utiliser **une seule instance du serveur**. La permission est revérifiée au plus tard après 60 secondes à la requête suivante. Les flux SSE sont renouvelés chaque minute ; un téléchargement déjà commencé peut se terminer après une révocation. Les sondes de santé restent publiques.
+
+Les auteurs et leurs identifiants GitHub sont déterminés par le serveur. Les espaces restent partagés entre les collaborateurs autorisés. Les données antérieures sans auteur restent affichées comme « Auteur inconnu » ; aucun auteur historique n’est inventé.
+
+Référence : [flux d’autorisation GitHub App et PKCE](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app).
+
+Les listes, sections, catégories et tâches portent `createdBy`, `createdById`, `updatedBy`, `updatedById`, `createdAt` et `updatedAt`. Les anciennes catégories n’avaient pas de dates : elles restent nulles jusqu’à leur prochaine modification. La restauration conserve la création et attribue la restauration à son auteur ; une duplication constitue une nouvelle création. Les réordonnancements et changements de catégorie sont également attribués. Les informations sont accessibles dans les projets, sections, catégories et le détail des tâches.
+
+### Recette navigateur avec GitHub simulé
+
+Sur une **base de test dédiée**, appliquer les migrations puis compiler. Démarrer le serveur de test :
+
+```sh
+APP_URL=http://localhost:4400 PORT=4400 HOST=127.0.0.1 GITHUB_CLIENT_ID=Iv-fixture GITHUB_CLIENT_SECRET=fixture-only node --import tsx --import ./tests/github-fixture.ts dist/pad-todo/server/server.mjs
+E2E_BASE_URL=http://localhost:4400 npm run test:e2e
+```
+
+Fournir aussi `DATABASE_URL` de la base de test. Le module `tests/github-fixture.ts` simule uniquement les réponses GitHub ; les API, sessions, validations et écritures PostgreSQL sont réelles. Ne jamais charger ce module en production. Le rendu HTML initial contient l’écran de connexion ; les données privées sont chargées après vérification de la session.
+
+### Navigation commune et touches de Noël
+
+Le menu latéral reprend les dimensions, le bloc Paddock-One, les états actifs et
+le pied de navigation communs à PadHub, PadTodo, PadDrive et PadTicket. Le sélecteur
+ouvre PadDrive sur `https://file-viewer.team-dev.local` (port 8080 en développement
+local). Les fichiers `pad-navigation.*`, `pad-switcher.css`, `pad-suite-links.json`
+et les logos sont embarqués dans cette application, sans dépendance au serveur du hub.
+
+En décembre, les thèmes clair et sombre prennent les couleurs de Noël : crème et
+vert sapin, guirlandes rouges/dorées, bandeau avec sapins et cadeaux, flocons qui
+tombent. La neige laisse passer les clics ; le bouton du bandeau permet de la mettre
+en pause et conserve ce choix localement. Elle est désactivée automatiquement avec
+la préférence système de mouvements réduits. Décorations et neige disparaissent
+hors décembre. Les préférences d’apparence restent conservées ; les jeux ne sont
+pas modifiés. La navigation mobile utilise un tiroir à partir de 800 px et moins.

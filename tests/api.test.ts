@@ -1,3 +1,4 @@
+import './github-fixture';
 import { test, after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import express from 'express';
@@ -9,6 +10,23 @@ import { events } from '../src/server/events';
 import type { TaskList, Section, Task, Category, ListDetail } from '../src/app/shared/models';
 let server: Server;
 let base: string;
+let sessionCookie: string;
+async function login(code = 'alice') {
+  const start = await fetch(base + '/auth/github', { redirect: 'manual' });
+  assert.equal(start.status, 302);
+  const state = new URL(start.headers.get('location')!).searchParams.get('state')!;
+  const response = await fetch(base + '/auth/callback?state=' + state + '&code=' + code, {
+    redirect: 'manual',
+    headers: { Cookie: start.headers.getSetCookie()[0].split(';')[0] },
+  });
+  assert.equal(response.status, 302);
+  return (
+    response.headers
+      .getSetCookie()
+      .find((c) => c.startsWith('padtodo-session='))
+      ?.split(';')[0] || ''
+  );
+}
 const owned: string[] = [];
 before(async () => {
   await db.$queryRaw`SELECT 1`;
@@ -17,6 +35,10 @@ before(async () => {
   server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
   base = 'http://127.0.0.1:' + (server.address() as { port: number }).port + '/api';
+  process.env['APP_URL'] = new URL(base).origin;
+  process.env['GITHUB_CLIENT_ID'] = 'Iv-test';
+  process.env['GITHUB_CLIENT_SECRET'] = 'test-only';
+  sessionCookie = await login();
 });
 after(async () => {
   for (const id of owned) await db.taskList.deleteMany({ where: { id } });
@@ -27,7 +49,11 @@ after(async () => {
 async function req<T>(path: string, method = 'GET', body?: unknown, status = 200): Promise<T> {
   const response = await fetch(base + path, {
     method,
-    headers: body ? { 'Content-Type': 'application/json' } : {},
+    headers: {
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+      Cookie: sessionCookie,
+      Origin: new URL(base).origin,
+    },
     body: body ? JSON.stringify(body) : undefined,
   });
   const value = response.status === 204 ? null : await response.json();
@@ -154,7 +180,11 @@ test('concurrence : édition obsolète refusée et positions d’ajout distincte
     ['Version A', 'Version B'].map((title) =>
       fetch(base + '/tasks/' + original.id, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Cookie: sessionCookie,
+          Origin: new URL(base).origin,
+        },
         body: JSON.stringify({ title, expectedUpdatedAt: original.updatedAt }),
       }),
     ),
@@ -196,7 +226,9 @@ test('SSE : clients multiples, événements après COMMIT, reconnexion et heartb
   const controllers = [new AbortController(), new AbortController()];
   const decoder = new TextDecoder();
   const responses = await Promise.all(
-    controllers.map((c) => fetch(base + '/events', { signal: c.signal })),
+    controllers.map((c) =>
+      fetch(base + '/events', { signal: c.signal, headers: { Cookie: sessionCookie } }),
+    ),
   );
   const readers = responses.map((r) => r.body!.getReader());
   for (const reader of readers) {
@@ -214,7 +246,10 @@ test('SSE : clients multiples, événements après COMMIT, reconnexion et heartb
   assert.ok(await db.taskList.findUnique({ where: { id: l.id } }));
   controllers.forEach((c) => c.abort());
   const reconnect = new AbortController();
-  const response = await fetch(base + '/events', { signal: reconnect.signal });
+  const response = await fetch(base + '/events', {
+    signal: reconnect.signal,
+    headers: { Cookie: sessionCookie },
+  });
   const reader = response.body!.getReader();
   assert.match(decoder.decode((await reader.read()).value), /event: ready/);
   const heartbeat = await reader.read();
@@ -397,4 +432,55 @@ test('titres : niveau persisté, découpage transactionnel, conversion et idempo
     [last.id],
   );
   assert.equal(detail.sections[2].tasks[0].position, 0);
+});
+
+test('GitHub : API protégée, état OAuth, accès privé et déconnexion', async () => {
+  for (const path of ['/lists', '/events', '/auth/me'])
+    assert.equal((await fetch(base + path)).status, 401);
+  const invalid = await fetch(base + '/auth/callback?code=alice&state=forged', {
+    redirect: 'manual',
+  });
+  assert.ok(invalid.headers.get('location')?.endsWith('?auth=denied'));
+  assert.equal(await login('denied'), '');
+  assert.equal(await login('public-repo'), '');
+  const raw = await login('bob');
+  const me = await fetch(base + '/auth/me', { headers: { Cookie: raw } });
+  assert.equal((await me.json()).data.login, 'bob');
+  const noOrigin = await fetch(base + '/lists', {
+    method: 'POST',
+    headers: { Cookie: raw, 'Content-Type': 'application/json' },
+    body: '{"name":"forged"}',
+  });
+  assert.equal(noOrigin.status, 403);
+  const logout = await fetch(base + '/auth/logout', {
+    method: 'POST',
+    headers: { Cookie: raw, Origin: new URL(base).origin },
+  });
+  assert.equal(logout.status, 204);
+  assert.equal((await fetch(base + '/auth/me', { headers: { Cookie: raw } })).status, 401);
+});
+test('audit : création, autre auteur, duplication, restauration et champs non falsifiables', async () => {
+  const l = await createList('Audit');
+  const section = await createSection(l.id);
+  const task = await createTask(section.id);
+  assert.equal(task.createdBy, 'alice');
+  assert.equal(task.createdById, '101');
+  assert.equal(task.updatedBy, 'alice');
+  const alice = sessionCookie;
+  sessionCookie = await login('bob');
+  try {
+    const edited = await req<Task>('/tasks/' + task.id, 'PATCH', { title: 'Modifiée' });
+    assert.equal(edited.createdBy, 'alice');
+    assert.equal(edited.updatedBy, 'bob');
+    assert.equal(edited.createdAt, task.createdAt);
+    await req('/tasks/' + task.id, 'PATCH', { updatedBy: 'forged' }, 400);
+    const duplicate = await req<Task>('/tasks/' + task.id + '/duplicate', 'POST', {}, 201);
+    assert.equal(duplicate.createdBy, 'bob');
+    const trashed = await req<{ token: string }>('/tasks/' + task.id + '/trash', 'POST', {});
+    const restored = await req<Task>('/tasks/restore', 'POST', { token: trashed.token });
+    assert.equal(restored.createdBy, 'alice');
+    assert.equal(restored.updatedBy, 'bob');
+  } finally {
+    sessionCookie = alice;
+  }
 });

@@ -95,7 +95,11 @@ import {
         </button>
       </form>
       <footer>
-        <span>Créée le {{ date(task().createdAt) }}</span>
+        <div class="pad-audit">
+          Créée par {{ task().createdBy ?? 'Auteur inconnu' }} · {{ date(task().createdAt)
+          }}<br />Modifiée par {{ task().updatedBy ?? 'Auteur inconnu' }} ·
+          {{ date(task().updatedAt) }}
+        </div>
         <div>
           <button class="button subtle" [disabled]="busy()" (click)="duplicate.emit()">
             <app-icon name="copy" /> Dupliquer</button

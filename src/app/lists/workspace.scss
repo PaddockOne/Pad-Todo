@@ -1137,8 +1137,8 @@ input[type='checkbox'] {
   .mobile-navigation-open .sidebar {
     position: fixed;
     z-index: 25;
-    width: 238px;
-    padding: 30px 16px 18px;
+    width: var(--pad-sidebar-width);
+    padding: 28px 16px 18px;
     animation: nav-in 180ms ease-out;
   }
   .mobile-navigation-open .sidebar-label {
@@ -1155,10 +1155,10 @@ input[type='checkbox'] {
   }
   .mobile-navigation-open .nav-item a {
     justify-content: flex-start;
-    padding: 12px;
+    padding: 10px;
   }
   .mobile-navigation-open .brand {
-    padding: 0 12px;
+    padding: 0;
   }
   .mobile-navigation-open .sidebar-controls {
     flex-direction: row;

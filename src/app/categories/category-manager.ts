@@ -1,9 +1,10 @@
+import { AuditInfo } from '../shared/audit';
 import { Component, input, output } from '@angular/core';
 import { Icon } from '../shared/icon';
 import type { Category } from '../shared/models';
 @Component({
   selector: 'app-category-manager',
-  imports: [Icon],
+  imports: [AuditInfo, Icon],
   template: `
     <section class="category-manager" aria-label="Gestion des catégories">
       <div>
@@ -12,11 +13,12 @@ import type { Category } from '../shared/models';
       </div>
       <div class="category-chips">
         @for (c of categories(); track c.id) {
-          <span class="category-chip" [style.--category-color]="c.color"
-            ><button (click)="edit.emit(c)">{{ c.name }}</button
+          <div class="category-chip" [style.--category-color]="c.color">
+            <button (click)="edit.emit(c)">{{ c.name }}</button
             ><button aria-label="Supprimer la catégorie" (click)="remove.emit(c)">
               <app-icon name="close" /></button
-          ></span>
+            ><app-audit [value]="c" />
+          </div>
         }
         <button class="button subtle" (click)="create.emit()">
           <app-icon name="plus" /> Créer une catégorie

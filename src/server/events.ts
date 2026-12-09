@@ -21,7 +21,16 @@ export class EventHub {
     this.clients.add(res);
     const timer = setInterval(() => res.write(': heartbeat\n\n'), 15000);
     timer.unref();
+    const expiry = setTimeout(
+      () => res.end(),
+      Math.max(
+        1,
+        Math.min(60000, (res.locals['sessionExpires'] ?? Date.now() + 60000) - Date.now()),
+      ),
+    );
+    expiry.unref();
     const cleanup = () => {
+      clearTimeout(expiry);
       clearInterval(timer);
       this.clients.delete(res);
     };

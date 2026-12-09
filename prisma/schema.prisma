@@ -17,6 +17,10 @@ enum TaskPriority {
   CRITICAL
 }
 model TaskList {
+  createdBy String? @db.VarChar(100)
+  createdById String? @db.VarChar(30)
+  updatedBy String? @db.VarChar(100)
+  updatedById String? @db.VarChar(30)
   id String @id @default(uuid()) @db.Uuid
   name String @db.VarChar(120)
   description String @default("") @db.Text
@@ -29,6 +33,10 @@ model TaskList {
   @@index([position])
 }
 model TaskSection {
+  createdBy String? @db.VarChar(100)
+  createdById String? @db.VarChar(30)
+  updatedBy String? @db.VarChar(100)
+  updatedById String? @db.VarChar(30)
   id String @id @default(uuid()) @db.Uuid
   title String @db.VarChar(160)
   level Int @default(2)
@@ -41,6 +49,12 @@ model TaskSection {
   @@index([listId, position])
 }
 model Category {
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+  createdBy String? @db.VarChar(100)
+  createdById String? @db.VarChar(30)
+  updatedBy String? @db.VarChar(100)
+  updatedById String? @db.VarChar(30)
   id String @id @default(uuid()) @db.Uuid
   name String @db.VarChar(60)
   color String @default("#65866b") @db.VarChar(7)
@@ -50,6 +64,10 @@ model Category {
   @@index([listId])
 }
 model Task {
+  createdBy String? @db.VarChar(100)
+  createdById String? @db.VarChar(30)
+  updatedBy String? @db.VarChar(100)
+  updatedById String? @db.VarChar(30)
   id String @id @default(uuid()) @db.Uuid
   title String @db.VarChar(300)
   description String @default("") @db.Text

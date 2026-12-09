@@ -1,12 +1,20 @@
+export interface Audit {
+  createdBy?: string | null;
+  createdById?: string | null;
+  updatedBy?: string | null;
+  updatedById?: string | null;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+}
 export type Status = 'TODO' | 'IN_PROGRESS' | 'DONE';
 export type Priority = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-export interface Category {
+export interface Category extends Audit {
   id: string;
   name: string;
   color: string;
   listId: string;
 }
-export interface Task {
+export interface Task extends Audit {
   id: string;
   title: string;
   description: string;
@@ -19,7 +27,7 @@ export interface Task {
   updatedAt: string;
   completedAt: string | null;
 }
-export interface Section {
+export interface Section extends Audit {
   level: number;
   id: string;
   title: string;
@@ -28,7 +36,7 @@ export interface Section {
   updatedAt: string;
   tasks: Task[];
 }
-export interface TaskList {
+export interface TaskList extends Audit {
   id: string;
   name: string;
   description: string;
