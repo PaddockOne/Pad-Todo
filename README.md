@@ -237,13 +237,15 @@ L’interface reprend le design classique de **pad-stockage** (`src/admin/plein-
 
 Les valeurs communes sont dans [`src/pad-theme.scss`](src/pad-theme.scss). Garder cette base identique dans Pad-Drive, Pad-Ticket et PadTodo ; les styles propres à chaque outil restent dans sa feuille principale. Les polices et leurs licences sont embarquées dans [`public/fonts/`](public/fonts/), sans requête vers un service de polices externe.
 
+Les icônes de l’interface utilisent [Lucide pour Angular](https://lucide.dev/guide/angular). Ajouter les composants Lucide nécessaires dans [`src/app/shared/icon.ts`](src/app/shared/icon.ts) pour les réutiliser via `<app-icon>`.
+
 Le logo de **PadTodo** montre Bernard coiffé d’une casquette à coche. Le même dessin sert pour [l’en-tête](public/logo.svg), le [favicon](public/favicon.svg) et le [sélecteur d’applications](public/suite-logos/pad-todo.svg).
 
 ## Navigation Pad Suite
 
 Le menu « Applications » donne accès à PadHub, PadTodo, PadDrive, PadTicket et PadBernard, l’atelier de création de Bernavatars. Chaque application y affiche sa variante de Bernard. Le fil d’Ariane commence par l’application, permet de revenir aux parents et marque la page courante. Sur mobile, la navigation s’ouvre en panneau.
 
-Les fichiers `pad-navigation.js`, `pad-navigation.css`, `pad-switcher.css`, `pad-suite-links.json` et `suite-logos/` sont embarqués dans chaque application. Les références se trouvent dans `Pad-Suite/assets/navigation/` pour la navigation et `Pad-Suite/assets/logos/` pour les SVG. Pour adapter les adresses publiques et locales, modifier [`public/pad-suite-links.json`](public/pad-suite-links.json), puis recompiler. PadBernard est accessible sur [bernard.team-dev.local](https://bernard.team-dev.local), ou sur le port 8096 en local.
+Les fichiers `pad-navigation.js`, `pad-navigation.css`, `pad-switcher.css`, `pad-suite-links.json`, `lucide-license.txt` et `suite-logos/` sont embarqués dans chaque application. Les références se trouvent dans `Pad-Suite/assets/navigation/` pour la navigation et `Pad-Suite/assets/logos/` pour les SVG. Pour adapter les adresses publiques et locales, modifier [`public/pad-suite-links.json`](public/pad-suite-links.json), puis recompiler. PadBernard est accessible sur [bernard.team-dev.local](https://bernard.team-dev.local), ou sur le port 8096 en local.
 
 ## Connexion GitHub et traçabilité
 

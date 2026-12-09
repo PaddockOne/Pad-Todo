@@ -78,11 +78,14 @@
     <div class="sidebar-bottom">
       <button class="pad-theme-control" (click)="prefs.toggleTheme()"
         [attr.aria-label]="prefs.dark() ? 'Activer le thème clair' : 'Activer le thème sombre'">
-        <span aria-hidden="true">◐</span><span class="sidebar-label">Apparence</span>
+        <app-icon [name]="prefs.dark() ? 'sun' : 'moon'" />
+        <span class="sidebar-label">Apparence</span>
       </button>
       <div class="pad-account">
         <span class="sidebar-label">{{ auth.user()?.login }}</span
-        ><button aria-label="Se déconnecter" (click)="auth.logout()">Déconnexion</button>
+        ><button class="logout-button" aria-label="Se déconnecter" (click)="auth.logout()">
+          <app-icon name="logout" /> <span>Déconnexion</span>
+        </button>
       </div>
       @if (auth.error()) {<p class="pad-audit" role="alert">{{auth.error()}}</p>}
       <div class="sidebar-controls">
@@ -142,7 +145,7 @@
       }
       @if (loading()) {
         <div class="loading-state" role="status">
-          <span class="spinner"></span> Chargement de l’espace partagé…
+          <app-icon class="spinner" name="loader" /> Chargement de l’espace partagé…
         </div>
       } @else if (list(); as current) {
         <div class="project-heading">

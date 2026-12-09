@@ -315,3 +315,15 @@ select {
 .status-control {
   color: var(--pad-on-accent);
 }
+
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+@media (min-width: 801px) {
+  .sidebar-collapsed .logout-button > span {
+    display: none;
+  }
+}

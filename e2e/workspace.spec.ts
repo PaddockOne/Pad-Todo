@@ -77,7 +77,8 @@ test('parcours réel : création, statut, persistance, collaboration et reconnex
 test('interface : catégories, édition directe, drag & drop, sections repliées et mobile', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1440, height: 1100 });
+  // Keep the entire drag path visible when the seasonal banner is present.
+  await page.setViewportSize({ width: 1440, height: 1500 });
   const create = async (path: string, data: unknown) => {
     const res = await page.request.post('/api' + path, { data });
     expect(res.ok()).toBeTruthy();

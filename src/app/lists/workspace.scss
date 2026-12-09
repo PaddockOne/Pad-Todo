@@ -688,11 +688,7 @@ input[type='checkbox'] {
   font-size: 13px;
 }
 .spinner {
-  width: 18px;
-  height: 18px;
-  border: 2px solid var(--line);
-  border-top-color: var(--accent);
-  border-radius: 50%;
+  color: var(--accent);
   animation: spin 1s linear infinite;
 }
 @keyframes spin {

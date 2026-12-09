@@ -1,3 +1,31 @@
+// Lucide Static 1.89.0 (https://lucide.dev). License: lucide-license.txt.
+const icon = (name, size, shapes) =>
+  `<svg class="lucide lucide-${name}" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${shapes}</svg>`;
+
+const layoutGrid = icon('layout-grid', 20, `
+  <rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" />
+`);
+const chevronDown = icon('chevron-down', 16, `
+  <path d="m6 9 6 6 6-6" />
+`);
+const snowflake = icon('snowflake', 14, `
+  <path d="m10 20-1.25-2.5L6 18" />
+  <path d="M10 4 8.75 6.5 6 6" />
+  <path d="m14 20 1.25-2.5L18 18" />
+  <path d="m14 4 1.25 2.5L18 6" />
+  <path d="m17 21-3-6h-4" />
+  <path d="m17 3-3 6 1.5 3" />
+  <path d="M2 12h6.5L10 9" />
+  <path d="m20 10-1.5 2 1.5 2" />
+  <path d="M22 12h-6.5L14 15" />
+  <path d="m4 10 1.5 2L4 14" />
+  <path d="m7 21 3-6-1.5-3" />
+  <path d="m7 3 3 6h4" />
+`);
+
 // Local seasonal decorations, hidden outside December.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let snowEnabled = true;
@@ -18,9 +46,10 @@ function updateSnow() {
   } else if (!active) snow?.remove();
   document.querySelectorAll('pad-season-banner button').forEach(button => {
     button.setAttribute('aria-pressed', String(active));
-    button.textContent = active ? '❄ Mettre la neige en pause' : '❄ Activer la neige';
     button.disabled = reducedMotion.matches;
-    if (reducedMotion.matches) button.textContent = '❄ Animations réduites';
+    const label = button.querySelector('span');
+    label.textContent = active ? 'Mettre la neige en pause' : 'Activer la neige';
+    if (reducedMotion.matches) label.textContent = 'Animations réduites';
   });
 }
 function updateSeason() {
@@ -35,7 +64,7 @@ class PadSeasonBanner extends HTMLElement {
   disconnectedCallback() { queueMicrotask(updateSnow); }
   connectedCallback() {
     if (this.childElementCount) { updateSnow(); return; }
-    this.innerHTML = `<div class="pad-season-copy"><span class="pad-season-eyebrow">NOËL DANS LA PAD SUITE</span><p class="pad-season-title">Joyeuses fêtes, l’équipe !</p><p class="pad-season-message">Des idées, du partage et un peu de magie.</p><button type="button" class="pad-snow-toggle"></button></div>
+    this.innerHTML = `<div class="pad-season-copy"><span class="pad-season-eyebrow">NOËL DANS LA PAD SUITE</span><p class="pad-season-title">Joyeuses fêtes, l’équipe !</p><p class="pad-season-message">Des idées, du partage et un peu de magie.</p><button type="button" class="pad-snow-toggle">${snowflake}<span></span></button></div>
       <svg class="pad-season-art" viewBox="0 0 280 150" fill="none" aria-hidden="true" focusable="false">
         <circle cx="201" cy="61" r="53" fill="#ffffff" opacity=".06"/>
         <path d="M8 144Q73 116 142 132T280 124V150H8Z" fill="#d5e8dc" opacity=".16"/>
@@ -83,7 +112,7 @@ updateSeason();
 class PadAppSwitcher extends HTMLElement {
   connectedCallback() {
     const root = this.shadowRoot || this.attachShadow({mode: 'open'});
-    root.innerHTML = `<link rel="stylesheet" href="/pad-switcher.css"><details><summary aria-label="Changer d’application"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Applications</span><b aria-hidden="true">⌄</b></summary><nav aria-label="Applications de la Pad Suite"></nav></details>`;
+    root.innerHTML = `<link rel="stylesheet" href="/pad-switcher.css"><details><summary aria-label="Changer d’application">${layoutGrid}<span>Applications</span>${chevronDown}</summary><nav aria-label="Applications de la Pad Suite"></nav></details>`;
     this.abort = new AbortController();
     const details=root.querySelector('details');
     const close = () => { details.open=false; };

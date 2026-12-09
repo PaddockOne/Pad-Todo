@@ -177,7 +177,7 @@ pad-season-banner, pad-season-garland { display: none; }
 :root[data-pad-christmas] .pad-season-message { margin: 0; color: #e0e9d8; font: 400 12px/1.5 var(--pad-font); }
 :root[data-pad-christmas] .pad-season-art { position: absolute; right: 6px; bottom: 0; width: 260px; height: 150px; pointer-events: none; }
 :root[data-pad-christmas] .pad-snow-toggle {
-  display: inline-flex; align-items: center; min-height: 32px; margin-top: 10px; padding: 5px 9px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin-top: 10px; padding: 5px 9px;
   border: 1px solid #b1c5ae80; border-radius: 6px; background: #ffffff0d;
   color: #fff7e6; font: 500 11px/1.3 var(--pad-font); cursor: pointer;
 }
@@ -249,5 +249,4 @@ pad-season-banner, pad-season-garland { display: none; }
 
 @media (min-width: 801px) {
   :root body .sidebar-collapsed .pad-account button { width: 44px; padding: 0; font-size: 0; }
-  :root body .sidebar-collapsed .pad-account button::before { content: '↪'; font-size: 20px; }
 }
