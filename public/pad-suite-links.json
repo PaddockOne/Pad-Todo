@@ -28,5 +28,11 @@
     "name": "PadBernard",
     "url": "https://bernard.team-dev.local",
     "localUrl": "http://localhost:8096"
+  },
+  {
+    "id": "secret",
+    "name": "PadSecret",
+    "url": "https://secret.team-dev.local",
+    "localUrl": "http://localhost:8098"
   }
 ]
