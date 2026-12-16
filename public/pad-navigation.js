@@ -108,6 +108,24 @@ customElements.define('pad-season-banner', PadSeasonBanner);
 customElements.define('pad-season-garland', PadSeasonGarland);
 updateSeason();
 
+// Only floating details menus opt in. Content disclosures (notes, history, etc.) stay open.
+function closeOtherMenus(event) {
+  const path = event.composedPath();
+  for (const menu of document.querySelectorAll('details[data-pad-menu][open]')) {
+    if (!path.includes(menu)) menu.open = false;
+  }
+}
+document.addEventListener('pointerdown', closeOtherMenus, true);
+document.addEventListener('focusin', closeOtherMenus, true);
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const menu = event.target.closest?.('details[data-pad-menu][open]');
+  if (!menu) return;
+  event.stopPropagation();
+  menu.open = false;
+  menu.querySelector('summary').focus();
+}, true);
+
 // Local copy of Pad-Suite/assets/navigation/pad-navigation.js.
 class PadAppSwitcher extends HTMLElement {
   connectedCallback() {
@@ -117,7 +135,7 @@ class PadAppSwitcher extends HTMLElement {
     const details=root.querySelector('details');
     const close = () => { details.open=false; };
     this.addEventListener('keydown', e => {if(e.key==='Escape' && details.open){e.stopPropagation();close();root.querySelector('summary').focus();}}, {signal:this.abort.signal});
-    document.addEventListener('pointerdown', e => {if(!e.composedPath().includes(this)) close();}, {signal:this.abort.signal});
+    document.addEventListener('pointerdown', e => {if(!e.composedPath().includes(this)) close();}, {capture:true, signal:this.abort.signal});
     this.addEventListener('focusout', () => {queueMicrotask(()=>{if(!this.matches(':focus-within')) close();});}, {signal:this.abort.signal});
     fetch('/pad-suite-links.json', {cache:'no-cache', signal:this.abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(config=>{
       const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);

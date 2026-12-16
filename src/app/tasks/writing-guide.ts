@@ -9,7 +9,7 @@ import { Icon } from '../shared/icon';
         >Cliquez pour écrire. <span>La suite se fait au clavier.</span></span
       >
       <div class="writing-actions">
-        <details>
+        <details data-pad-menu>
           <summary>Raccourcis clavier <span>?</span></summary>
           <div class="shortcuts">
             <strong>Gardez le fil de la réunion</strong>
