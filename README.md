@@ -2,7 +2,7 @@
 
 [Déployer l’application : guide rapide](DEPLOYMENT.md)
 
-Gestion de tâches collaborative pour une équipe sur son réseau local. Un espace commun, plusieurs projets, des sections et des tâches. Aucune inscription, aucun compte, aucun Docker et aucun service cloud.
+Gestion de tâches collaborative pour une équipe sur son réseau local. Un espace commun, plusieurs projets, des sections et des tâches. Les membres de l’équipe utilisent leur compte GitHub via PadHub ou directement dans PadTodo.
 
 ## Prérequis
 
@@ -34,11 +34,12 @@ createdb -h localhost -U postgres --owner=padtodo padtodo
 HOST=0.0.0.0
 PORT=4000
 NODE_ENV=development
+APP_URL=http://localhost:4000
 DATABASE_URL=postgresql://padtodo:mot-de-passe-a-remplacer@localhost:5432/padtodo?schema=public
 ALLOWED_HOSTS=
 ```
 
-Encodez les caractères réservés du mot de passe dans l’URL (`@` devient `%40`, par exemple). Le fichier `.env` est ignoré par Git. Seul le serveur reçoit l’URL PostgreSQL.
+Configurez aussi [la connexion de l’équipe](DEPLOYMENT.md#connexion-de-léquipe). Encodez les caractères réservés du mot de passe dans l’URL (`@` devient `%40`, par exemple). Le fichier `.env` est ignoré par Git. Seul le serveur reçoit l’URL PostgreSQL.
 
 ```sh
 npm run db:migrate
@@ -57,11 +58,9 @@ npm start
 
 Définissez `NODE_ENV=production` dans `.env`. `npm start` exécute `dist/pad-todo/server/server.mjs` et charge `.env` s’il existe. Arrêt propre par `Ctrl+C`, `SIGINT` ou `SIGTERM`.
 
-Avec `HOST=0.0.0.0`, les collègues ouvrent `http://ADRESSE_IP_DU_SERVEUR:4000`. Trouvez l’IP dans les paramètres réseau du serveur (`ipconfig getifaddr en0` sur macOS pour l’interface Wi-Fi habituelle, `ip addr` sur Linux, `ipconfig` sur Windows). Aucun numéro d’IP n’est codé en dur. Les adresses des interfaces réseau, `localhost` et le nom de la machine sont autorisés automatiquement pour le SSR. Redémarrez le processus après un changement d’IP. Pour un alias DNS supplémentaire, renseignez `ALLOWED_HOSTS=mon-serveur.lan,autre-nom.lan` sans protocole ni port.
+Pour un accès partagé, indiquez l’origine HTTPS du reverse proxy dans `APP_URL` et son nom d’hôte dans `ALLOWED_HOSTS`, par exemple `todo.equipe.lan`. Les collègues ouvrent cette adresse HTTPS. Réservez le HTTP direct à la boucle locale en développement. Le proxy doit préserver le `Host`, autoriser les connexions SSE longues et désactiver leur buffering.
 
-Autorisez le port HTTP choisi dans le pare-feu **uniquement pour les postes ou le sous-réseau LAN autorisés**. PostgreSQL reste sur le serveur, lié à la boucle locale : ne rendez pas son port accessible aux postes clients. La connexion GitHub est obligatoire ; tous les collaborateurs ayant accès au dépôt privé peuvent lire, modifier et supprimer les données partagées. Cette application n’est pas destinée à une exposition Internet. Aucun script distant ni police distante n’est requis.
-
-Si un reverse proxy est ajouté, il doit préserver le `Host`, autoriser les connexions SSE longues et désactiver leur buffering. L’application ne fait pas confiance aux en-têtes proxy transmis par des clients arbitraires.
+Restreignez le port HTTP du serveur au proxy et l’accès HTTPS aux postes de l’équipe. Gardez PostgreSQL sur le serveur, lié à la boucle locale. Tous les collaborateurs GitHub autorisés sur le dépôt privé peuvent lire, modifier et supprimer les données partagées.
 
 ## Utilisation
 
@@ -249,9 +248,13 @@ Les fichiers `pad-navigation.js`, `pad-navigation.css`, `pad-switcher.css`, `pad
 
 ## Connexion GitHub et traçabilité
 
-L’accès aux données exige une connexion via une **GitHub App**, comme PadTicket. La GitHub App doit être installée sur le dépôt privé **PaddockOne/Paddock-one**, avec la permission de lecture des métadonnées du dépôt. L’utilisateur doit lui-même avoir accès à ce dépôt. Aucun scope OAuth global `repo` n’est demandé. Les quatre applications restent autonomes : pas de cookie partagé, pas de serveur SSO imposé.
+Si la [connexion unique PadHub](DEPLOYMENT.md#connexion-de-léquipe) est activée, ouvrez PadTodo dans le même navigateur que les autres applications. Votre session PadHub est reprise automatiquement. À la première visite, choisissez **Se connecter avec PadHub** et autorisez GitHub. Le retour reprend la liste et ses filtres si le stockage de l’onglet est disponible. **Se déconnecter de la Pad Suite** ferme cette session dans toutes les applications reliées. Sauvegardez vos modifications avant de confirmer.
 
-Le serveur utilise le flux d’autorisation avec `state` à usage unique et PKCE S256. Les cookies propres à chaque application sont HttpOnly, SameSite=Lax, Secure en HTTPS. Les jetons GitHub et sessions restent uniquement en mémoire, huit heures au maximum (ou jusqu’à l’expiration du jeton). Un redémarrage déconnecte les utilisateurs ; utiliser **une seule instance du serveur**. La permission est revérifiée au plus tard après 60 secondes à la requête suivante. Les flux SSE sont renouvelés chaque minute ; un téléchargement déjà commencé peut se terminer après une révocation. Les sondes de santé restent publiques.
+PadTodo vérifie alors la session auprès de PadHub à chaque requête privée. Seuls l’identité et un identifiant opaque de session sont transmis au serveur PadTodo. Une panne du hub bloque les nouvelles requêtes privées. Après redémarrage de PadTodo, rechargez la page pour reprendre la session PadHub encore active.
+
+En mode autonome, choisissez **Se connecter avec GitHub**. L’accès aux données exige une connexion via une **GitHub App**, comme PadTicket. La GitHub App doit être installée sur le dépôt privé **PaddockOne/Paddock-one**, avec la permission de lecture des métadonnées du dépôt. L’utilisateur doit lui-même avoir accès à ce dépôt. Aucun scope OAuth global `repo` n’est demandé. Chaque application conserve ses propres cookies.
+
+Le serveur utilise le flux d’autorisation avec `state` à usage unique et PKCE S256. Les cookies propres à chaque application sont HttpOnly, SameSite=Lax, Secure en HTTPS. Les sessions locales restent uniquement en mémoire, huit heures au maximum (ou jusqu’à l’expiration du jeton). Un redémarrage les supprime. Utiliser **une seule instance du serveur**. La permission est revérifiée au plus tard après 60 secondes à la requête suivante. Les flux SSE déjà ouverts sont renouvelés chaque minute. Les sondes de santé restent publiques.
 
 Les auteurs et leurs identifiants GitHub sont déterminés par le serveur. Les espaces restent partagés entre les collaborateurs autorisés. Les données antérieures sans auteur restent affichées comme « Auteur inconnu » ; aucun auteur historique n’est inventé.
 
@@ -261,7 +264,7 @@ Les listes, sections, catégories et tâches portent `createdBy`, `createdById`,
 
 ### Recette navigateur avec GitHub simulé
 
-Sur une **base de test dédiée**, appliquer les migrations puis compiler. Démarrer le serveur de test :
+Sur une **base de test dédiée**, appliquer les migrations, ajouter un projet de test avec `npm run db:seed` si la base est vide, puis compiler. Retirer les variables `PAD_SSO_*` de l’environnement de cette recette autonome, y compris du fichier `.env` de test. Lancer les deux commandes dans des terminaux distincts.
 
 ```sh
 APP_URL=http://localhost:4400 PORT=4400 HOST=127.0.0.1 GITHUB_CLIENT_ID=Iv-fixture GITHUB_CLIENT_SECRET=fixture-only node --import tsx --import ./tests/github-fixture.ts dist/pad-todo/server/server.mjs
