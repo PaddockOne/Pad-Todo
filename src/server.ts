@@ -9,8 +9,10 @@ import express from 'express';
 import { join } from 'node:path';
 import { hostname, networkInterfaces } from 'node:os';
 import { api } from './server/routes/api';
+import { ssoConfig } from './server/sso';
 import { events } from './server/events';
 import { db } from './server/data/database';
+ssoConfig(); // Une configuration PadHub partielle interdit le démarrage.
 const app = express();
 app.disable('x-powered-by');
 app.use('/api', api);

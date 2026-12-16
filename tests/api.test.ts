@@ -36,6 +36,8 @@ before(async () => {
   await once(server, 'listening');
   base = 'http://127.0.0.1:' + (server.address() as { port: number }).port + '/api';
   process.env['APP_URL'] = new URL(base).origin;
+  for (const key of ['PAD_SSO_URL', 'PAD_SSO_SECRET', 'PAD_SSO_INTERNAL_URL'])
+    delete process.env[key];
   process.env['GITHUB_CLIENT_ID'] = 'Iv-test';
   process.env['GITHUB_CLIENT_SECRET'] = 'test-only';
   sessionCookie = await login();

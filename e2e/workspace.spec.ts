@@ -201,6 +201,8 @@ test('SSR : HTML initial hydratable et aucun secret dans les scripts client', as
   for (const src of scripts) {
     const body = await (await page.request.get(src)).text();
     expect(body).not.toContain('DATABASE_URL');
+    expect(body).not.toContain('PAD_SSO_SECRET');
+    expect(body).not.toContain('PAD_SSO_INTERNAL_URL');
     expect(body).not.toContain('PrismaClient');
   }
 });

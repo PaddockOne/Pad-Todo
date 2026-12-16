@@ -316,6 +316,16 @@ select {
   color: var(--pad-on-accent);
 }
 
+.pad-login p {
+  margin-bottom: 16px;
+}
+.pad-sso .logout-button > span {
+  text-wrap: balance;
+}
+app-workspace .todo-shell .pad-account.pad-sso {
+  flex-direction: column;
+  align-items: stretch;
+}
 .logout-button {
   display: inline-flex;
   align-items: center;

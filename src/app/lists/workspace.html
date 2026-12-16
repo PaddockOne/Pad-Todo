@@ -81,10 +81,15 @@
         <app-icon [name]="prefs.dark() ? 'sun' : 'moon'" />
         <span class="sidebar-label">Apparence</span>
       </button>
-      <div class="pad-account">
-        <span class="sidebar-label">{{ auth.user()?.login }}</span
-        ><button class="logout-button" aria-label="Se déconnecter" (click)="auth.logout()">
-          <app-icon name="logout" /> <span>Déconnexion</span>
+      <div class="pad-account" [class.pad-sso]="auth.sso()">
+        <span class="sidebar-label">{{ auth.user()?.login }}</span>
+        <button
+          class="logout-button"
+          [attr.aria-label]="auth.sso() ? 'Se déconnecter de la Pad Suite' : 'Se déconnecter'"
+          (click)="auth.logout()"
+        >
+          <app-icon name="logout" />
+          <span>{{ auth.sso() ? 'Se déconnecter de la Pad Suite' : 'Déconnexion' }}</span>
         </button>
       </div>
       @if (auth.error()) {<p class="pad-audit" role="alert">{{auth.error()}}</p>}
