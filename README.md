@@ -242,6 +242,10 @@ Le logo de **PadTodo** montre Bernard coiffé d’une casquette à coche. Le mê
 
 ## Navigation Pad Suite
 
+Le bouton **Tutoriel** (livre ouvert), à côté d’**Applications**, guide la prise de notes et propose un exercice au clavier sans écrire dans le projet. Si vous êtes sur l’écran de connexion, relancez le tutoriel une fois connecté pour découvrir la liste.
+
+Utilisez **Précédent** et **Suivant** ou les flèches gauche et droite. Appuyez sur **Échap** ou cliquez ailleurs pour quitter. Ces deux gestes ferment aussi les raccourcis clavier et les menus d’actions des sections.
+
 Le menu « Applications » donne accès à PadHub, PadTodo, PadDrive, PadTicket, PadBernard et PadSecret. Choisir PadBernard pour créer un Bernavatar ou [PadSecret](https://secret.team-dev.local) pour partager une note chiffrée à lecture unique (port 8098 en local). Chaque application y affiche sa variante de Bernard. Le fil d’Ariane commence par l’application, permet de revenir aux parents et marque la page courante. Sur mobile, la navigation s’ouvre en panneau.
 
 Les fichiers `pad-navigation.js`, `pad-navigation.css`, `pad-switcher.css`, `pad-suite-links.json`, `lucide-license.txt` et `suite-logos/` sont embarqués dans chaque application. Les références se trouvent dans `Pad-Suite/assets/navigation/` pour la navigation et `Pad-Suite/assets/logos/` pour les SVG. Pour adapter les adresses publiques et locales, modifier [`public/pad-suite-links.json`](public/pad-suite-links.json), puis recompiler. PadBernard est accessible sur [bernard.team-dev.local](https://bernard.team-dev.local), ou sur le port 8096 en local.
