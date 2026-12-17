@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">PadPR</title>
+  <defs>
+    <linearGradient id="frame" x2="95%" y2="100%">
+      <stop stop-color="#285962"/>
+      <stop offset="1" stop-color="#172647"/>
+    </linearGradient>
+    <linearGradient id="visor" x2="0%" y2="100%">
+      <stop stop-color="#574765"/>
+      <stop offset="1" stop-color="#181826"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#frame)" stroke="#83cec6" stroke-width="2"/>
+  <path d="M16 60c4-17 28-17 32 0" fill="#534d9b" stroke="#1b1a34" stroke-width="2.4"/>
+  <path d="M12 38a20 20 0 1 1 40 0c0 10-7 15-20 15s-20-5-20-15Z" fill="url(#visor)" stroke="#191827" stroke-width="2"/>
+  <path d="M13 37c5 7 33 7 38 0 3 0 0 16-19 16S10 37 13 37Z" fill="#fff0db" stroke="#30273e" stroke-width="1.7"/>
+  <ellipse cx="24" cy="33" rx="3.4" ry="4.3" fill="#65efff"/>
+  <ellipse cx="40" cy="33" rx="3.4" ry="4.3" fill="#65efff"/>
+  <g stroke="#91f3d9" stroke-width="4" fill="#203849" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18v12M52 30V20q0-8-8-8h-9m5-5-5 5 5 5" fill="none"/>
+    <circle cx="12" cy="13" r="5"/>
+    <circle cx="12" cy="35" r="5"/>
+    <circle cx="52" cy="35" r="5"/>
+  </g>
+</svg>

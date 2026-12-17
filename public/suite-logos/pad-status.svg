@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">PadStatus</title>
+  <defs>
+    <linearGradient id="frame" x2="95%" y2="100%">
+      <stop stop-color="#164f52"/>
+      <stop offset="1" stop-color="#172647"/>
+    </linearGradient>
+    <linearGradient id="visor" x2="0%" y2="100%">
+      <stop stop-color="#574765"/>
+      <stop offset="1" stop-color="#181826"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#frame)" stroke="#96f1c1" stroke-width="2"/>
+  <path d="M16 60c4-17 28-17 32 0" fill="#534d9b" stroke="#1b1a34" stroke-width="2.4"/>
+  <g transform="translate(0 -7)">
+  <path d="M12 38a20 20 0 1 1 40 0c0 10-7 15-20 15s-20-5-20-15Z" fill="url(#visor)" stroke="#191827" stroke-width="2"/>
+  <path d="M13 37c5 7 33 7 38 0 3 0 0 16-19 16S10 37 13 37Z" fill="#fff0db" stroke="#30273e" stroke-width="1.7"/>
+  <ellipse cx="24" cy="33" rx="3.4" ry="4.3" fill="#65efff"/>
+  <ellipse cx="40" cy="33" rx="3.4" ry="4.3" fill="#65efff"/>
+</g>
+  <path d="M6 48h11l6-8 9 17 9-27 6 18h11" transform="translate(0 3)" stroke="#142b39" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M6 48h11l6-8 9 17 9-27 6 18h11" transform="translate(0 3)" stroke="#7dffc2" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

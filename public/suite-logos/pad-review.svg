@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">PadReview</title>
+  <defs>
+    <linearGradient id="frame" x2="100%" y2="100%">
+      <stop stop-color="#39486e"/>
+      <stop offset="1" stop-color="#24253f"/>
+    </linearGradient>
+    <linearGradient id="visor" x2="0%" y2="100%">
+      <stop stop-color="#4f4561"/>
+      <stop offset="1" stop-color="#191825"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#frame)" stroke="#b3c2ee" stroke-width="2"/>
+  <path d="M17 53c1-8 7-13 13-13 7 0 12 4 15 13l1 5H15Z" fill="#534d9b" stroke="#1b1a34" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M10 32a19 19 0 1 1 38 0c0 8-7 14-19 14s-19-6-19-14Z" fill="url(#visor)" stroke="#1b1a2a" stroke-width="2.2"/>
+  <path d="M11 31c2 4 10 5 18 5s14-1 18-5c2 3-3 15-18 15S9 34 11 31Z" fill="#fff0db" stroke="#2d263e" stroke-width="1.7"/>
+  <ellipse cx="22" cy="27.7" rx="3.1" ry="3.8" fill="#64eeff"/>
+  <ellipse cx="36" cy="27.7" rx="3.1" ry="3.8" fill="#64eeff"/>
+  <path d="m49 48 9 9" stroke="#172c2a" stroke-width="8" stroke-linecap="round"/>
+  <path d="m49 48 9 9" stroke="#98efd7" stroke-width="4.3" stroke-linecap="round"/>
+  <circle cx="45" cy="43" r="10.6" fill="#193c3a" stroke="#15272b" stroke-width="5.6"/>
+  <circle cx="45" cy="43" r="10.6" fill="none" stroke="#a8f4dd" stroke-width="3.5"/>
+  <path d="m40.7 43 2.8 2.8 5.9-6" fill="none" stroke="#cdffef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

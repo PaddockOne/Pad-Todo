@@ -11,6 +11,10 @@ const layoutGrid = icon('layout-grid', 20, `
 const chevronDown = icon('chevron-down', 16, `
   <path d="m6 9 6 6 6-6" />
 `);
+const arrowLeft = icon('arrow-left', 20, `
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+`);
 const snowflake = icon('snowflake', 14, `
   <path d="m10 20-1.25-2.5L6 18" />
   <path d="M10 4 8.75 6.5 6 6" />
@@ -381,15 +385,74 @@ function openTutorial(switcher, trigger, guide, app) {
 
 // Local copy of Pad-Suite/assets/navigation/pad-navigation.js.
 class PadAppSwitcher extends HTMLElement {
+  set catalogue(apps) {
+    this.apps = apps;
+    if (this.config) this.renderLinks();
+  }
+
+  renderLinks() {
+    const root = this.shadowRoot;
+    const current = this.getAttribute('current');
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+    const links = this.config.map(app => ({
+      ...app, href: local && app.localUrl ? app.localUrl : app.url,
+      logo: '/suite-logos/pad-' + app.id + '.svg'
+    }));
+    // PadHub supplies its own catalogue. Other applications only need local files.
+    for (const app of this.apps || []) {
+      if (!app.url) continue;
+      const link = links.find(item => 'pad-' + item.id === app.id || item.name.toLowerCase() === app.name.toLowerCase());
+      if (!link) {
+        links.push({name: app.name, href: app.url, logo: '/logos/' + app.icon + '.svg'});
+      } else if (link.id !== current && ![link.url, link.localUrl].includes(app.url.replace(/\/$/, ''))) {
+        link.href = app.url;
+      }
+    }
+    const nav = root.querySelector('nav');
+    nav.replaceChildren();
+    for (const app of links) {
+      const url = new URL(app.href, location.origin);
+      if (!['http:', 'https:'].includes(url.protocol)) continue;
+      const a = document.createElement('a');
+      a.href = app.id === current ? '/' : url.href;
+      const img = document.createElement('img');
+      img.src = app.logo;
+      img.alt = '';
+      img.width = img.height = 24;
+      a.append(img, document.createTextNode(app.name));
+      if (app.id === current) {
+        a.setAttribute('aria-current', 'true');
+        const marker = document.createElement('small');
+        marker.textContent = 'Actuelle';
+        a.append(marker);
+      }
+      nav.append(a);
+      if (app.id === 'hub' && current !== 'hub') {
+        const back = root.querySelector('.hub');
+        back.href = url.href;
+        back.hidden = false;
+      }
+    }
+  }
+
   connectedCallback() {
     const root = this.shadowRoot || this.attachShadow({mode: 'open'});
-    root.innerHTML = `<link rel="stylesheet" href="/pad-switcher.css"><div class="tools"><details><summary aria-label="Changer d’application">${layoutGrid}<span>Applications</span>${chevronDown}</summary><nav aria-label="Applications de la Pad Suite"></nav></details>
+    root.innerHTML = `<link rel="stylesheet" href="/pad-switcher.css"><div class="tools">
+      <a class="hub" hidden title="Retour à PadHub" aria-label="Retour à PadHub">${arrowLeft}<span>Retour à PadHub</span></a>
+      <details><summary aria-label="Changer d’application">${layoutGrid}<span>Applications</span>${chevronDown}</summary><nav aria-label="Applications de la Pad Suite"></nav></details>
       <button type="button" class="tutorial" title="Tutoriel" aria-label="Tutoriel" aria-haspopup="dialog">${bookOpen}</button></div>`;
     this.abort = new AbortController();
     const details=root.querySelector('details');
+    const nav = root.querySelector('nav');
+    const fitMenu = () => {
+      if (details.open) nav.style.setProperty('--menu-top', Math.ceil(nav.getBoundingClientRect().top) + 'px');
+    };
+    details.addEventListener('toggle', fitMenu);
+    window.addEventListener('resize', fitMenu, {signal:this.abort.signal});
     const close = () => { details.open=false; };
     const trigger = root.querySelector('.tutorial');
     const app = this.getAttribute('current');
+    if (app === 'hub') root.querySelector('.hub').remove();
     trigger.hidden = !Object.hasOwn(guides, app);
     trigger.onclick = () => {
       close();
@@ -407,15 +470,8 @@ class PadAppSwitcher extends HTMLElement {
     document.addEventListener('pointerdown', e => {if(!e.composedPath().includes(this)) close();}, {capture:true, signal:this.abort.signal});
     this.addEventListener('focusout', () => {queueMicrotask(()=>{if(!this.matches(':focus-within')) close();});}, {signal:this.abort.signal});
     fetch('/pad-suite-links.json', {cache:'no-cache', signal:this.abort.signal}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(config=>{
-      const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-      for(const app of config){
-        const url=new URL(local && app.localUrl ? app.localUrl : app.url,location.origin);
-        if(!['http:','https:'].includes(url.protocol))continue;
-        const a=document.createElement('a');a.href=app.id===this.getAttribute('current')?'/':url.href;
-        const img=document.createElement('img');img.src='/suite-logos/pad-'+app.id+'.svg';img.alt='';img.width=24;img.height=24;a.append(img,document.createTextNode(app.name));
-        if(app.id===this.getAttribute('current')){a.setAttribute('aria-current','true');const marker=document.createElement('small');marker.textContent='Actuelle';a.append(marker);}
-        root.querySelector('nav').append(a);
-      }
+      this.config = config;
+      this.renderLinks();
     }).catch(e=>{if(e.name!=='AbortError')root.querySelector('nav').textContent='Navigation indisponible. Rechargez la page.';});
   }
   disconnectedCallback(){this.abort?.abort();}

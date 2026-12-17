@@ -34,5 +34,59 @@
     "name": "PadSecret",
     "url": "https://secret.team-dev.local",
     "localUrl": "http://localhost:8098"
+  },
+  {
+    "id": "pr",
+    "name": "PadPR",
+    "url": "https://pr.team-dev.local",
+    "localUrl": "http://localhost:8100"
+  },
+  {
+    "id": "wiki",
+    "name": "PadWiki",
+    "url": "https://padwiki.team-dev.local",
+    "localUrl": "http://localhost:8101"
+  },
+  {
+    "id": "status",
+    "name": "PadStatus",
+    "url": "https://status.team-dev.local",
+    "localUrl": "http://localhost:8102"
+  },
+  {
+    "id": "deploy",
+    "name": "PadDeploy",
+    "url": "https://deploy.team-dev.local",
+    "localUrl": "http://localhost:8103"
+  },
+  {
+    "id": "tools",
+    "name": "PadTools",
+    "url": "https://tools.team-dev.local",
+    "localUrl": "http://localhost:8104"
+  },
+  {
+    "id": "review",
+    "name": "PadReview",
+    "url": "https://tamagotchi.team-dev.local/#padreview",
+    "localUrl": "http://localhost:8097/#padreview"
+  },
+  {
+    "id": "beast",
+    "name": "PadBeast",
+    "url": "https://beast.team-dev.local",
+    "localUrl": "http://localhost:3000"
+  },
+  {
+    "id": "tamagotchi",
+    "name": "PadTamagotchi",
+    "url": "https://tamagotchi.team-dev.local",
+    "localUrl": "http://localhost:8097"
+  },
+  {
+    "id": "arcade",
+    "name": "PadArcade",
+    "url": "https://arcade.team-dev.local",
+    "localUrl": "http://localhost:8099"
   }
 ]

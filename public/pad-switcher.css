@@ -1,13 +1,16 @@
 :host { display:block; position:relative; margin:16px 0; font:14px var(--pad-font,system-ui); color:var(--pad-ink); container-type:inline-size; }
 * { box-sizing:border-box; }
-.tools { display:flex; align-items:center; gap:7px; }
+.tools { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
+.hub { width:100%; justify-content:center; font-weight:600; color:var(--pad-accent); border:1px solid var(--pad-line); background:var(--pad-surface); border-radius:7px; }
+.hub[hidden] { display:none; }
 details { flex:1; min-width:0; }
 summary { display:flex; align-items:center; gap:8px; cursor:pointer; min-height:44px; padding:10px; border:1px solid var(--pad-line); border-radius:7px; background:var(--pad-surface); list-style:none; }
 summary::-webkit-details-marker { display:none; }
 summary span { flex:1; }
 summary svg { flex:none; }
 details[open] .lucide-chevron-down { transform:rotate(180deg); }
-nav { position:absolute; z-index:100; top:calc(100% + 6px); left:0; width:100%; min-width:0; padding:6px; border:1px solid var(--pad-line); border-radius:9px; background:var(--pad-surface); box-shadow:var(--pad-shadow); }
+nav { position:absolute; z-index:100; top:calc(100% + 6px); left:0; width:100%; min-width:0; padding:6px; border:1px solid var(--pad-line); border-radius:9px; background:var(--pad-surface); box-shadow:var(--pad-shadow);
+  max-height:max(132px, 100dvh - var(--menu-top, 200px) - 14px); overflow-y:auto; overscroll-behavior:contain; scroll-padding:6px; overflow-wrap:anywhere; }
 a { display:flex; gap:8px; align-items:center; min-height:44px; padding:8px; color:inherit; text-decoration:none; border-radius:5px; }
 a:hover,a[aria-current] { background:var(--pad-tint); color:var(--pad-accent); }
 img { width:24px; height:24px; flex:none; }
@@ -25,20 +28,21 @@ button:disabled { opacity:.5; cursor:default; }
 .tutorial { flex:none; width:44px; padding:0; color:var(--pad-accent); }
 @container (min-width:91px) and (max-width:198px) {
   summary { justify-content:center; padding:8px; }
-  summary .lucide-layout-grid,summary .lucide-chevron-down { display:none; }
-  summary span { text-align:center; }
+  summary .lucide-chevron-down,summary span { display:none; }
   nav { left:auto; right:0; width:198px; }
+  .tools { gap:4px; }
 }
-@container (min-width:91px) and (max-width:149px) {
-  summary .lucide-layout-grid { display:block; }
-  summary span { display:none; }
+@container (max-width:198px) {
+  .hub { width:44px; padding:0; }
+  .hub span { display:none; }
 }
+
 @container (max-width:90px) {
   summary span,summary .lucide-chevron-down { display:none; }
   summary { justify-content:center; padding:8px; }
-  nav { position:fixed; top:104px; left:70px; width:216px; max-height:calc(100dvh - 120px); overflow-y:auto; }
+  nav { position:fixed; top:104px; left:70px; width:216px; }
   .tools { flex-direction:column; align-items:stretch; }
-  .tutorial { width:100%; }
+  .tutorial,.hub { width:100%; }
 }
 
 :host(.pad-tutorial) { display:contents; }

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">PadTools</title>
+  <defs>
+    <linearGradient id="frame" x2="95%" y2="100%">
+      <stop stop-color="#50446f"/>
+      <stop offset="1" stop-color="#172647"/>
+    </linearGradient>
+    <linearGradient id="visor" x2="0%" y2="100%">
+      <stop stop-color="#574765"/>
+      <stop offset="1" stop-color="#181826"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#frame)" stroke="#d4b8ff" stroke-width="2"/>
+  <path d="M16 60c4-17 28-17 32 0" fill="#534d9b" stroke="#1b1a34" stroke-width="2.4"/>
+  <g transform="translate(0 -7)">
+  <path d="M12 38a20 20 0 1 1 40 0c0 10-7 15-20 15s-20-5-20-15Z" fill="url(#visor)" stroke="#191827" stroke-width="2"/>
+  <path d="M13 37c5 7 33 7 38 0 3 0 0 16-19 16S10 37 13 37Z" fill="#fff0db" stroke="#30273e" stroke-width="1.7"/>
+  <ellipse cx="24" cy="33" rx="3.4" ry="4.3" fill="#65efff"/>
+  <ellipse cx="40" cy="33" rx="3.4" ry="4.3" fill="#65efff"/>
+</g>
+  <path d="M57 33c-6-3-15 2-14 11L26 52a4 4 0 0 0 4 8l17-10c8 4 15-4 13-11l-7 5-4-5Z" stroke="#1b1933" stroke-width="2.3" stroke-linejoin="round" fill="#dfceff"/>
+  <path d="M6 21 21 6l5 5-15 15Z" stroke="#171631" fill="#ffc581" stroke-width="2"/>
+  <path d="m19 8 5 5" stroke="#573e2c" stroke-width="2.5"/>
+</svg>
